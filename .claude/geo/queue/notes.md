@@ -272,3 +272,26 @@ cité sans rien changer, l'item se ferme sans article.
   quatre semaines après la fusion.
 - Mise à jour du 2026-11-28 : les branches des PR #60 et #61 ont été remises sur leurs commits
   d'origine (sans `init`, `astro.config.mjs` ni `package.json` modifiés), puis fusionnées.
+
+## 2026-11-29 (item-004 produit, cycle du jour)
+
+- `seo/prochain.json` servait la retouche CRM (agent-2026-47-refresh-001), désormais sur main. Le cycle
+  du jour devait livrer un nouvel article sur une branche `geo/blog-` (contrôle du lundi) : item servi,
+  item-004, le suivant ouvert. La retouche CRM reste en tête de file, à faire dans une session dédiée
+  (branche `geo/retouche-AAAA-MM-JJ`), remesure prévue le 2026-12-14 à décaler d'autant.
+- Article `/blog/sourcing-auto-vehicules-occasion-particuliers/`, branche `geo/blog-2026-11-29`. Vise
+  « sourcing auto » et la méthode ; « sourcing VO » n'est ni dans le title ni dans le H1 :
+  `/solutions/marchand-vehicules-occasion/` reste propriétaire de « sourcing vo », l'article lui fait un
+  lien avec l'ancre « solution de sourcing VO pour marchands ».
+- Angle propre : les cinq sources comparées (tableau qualitatif, aucun chiffre inventé) puis le calcul
+  du nombre de vendeurs à contacter par semaine à partir de ses propres taux. L'exemple chiffré est
+  explicitement fictif. Chiffres internes réutilisés à l'identique de l'article de statistiques.
+- Pas d'accès en lecture aux données internes dans ce run (aucune variable de connexion) : aucun
+  nouveau chiffre interne. Un ratio contacts / réponses par canal ferait un bon ajout à la prochaine
+  mise à jour, si l'accès est disponible.
+- Frontière AlertDeals respectée : ni marge, ni rotation, ni rentabilité.
+- Liens entrants posés dans la même PR : carte « Pour aller plus loin » sur le hub marchand VO (vers
+  cet article et vers l'article devenir marchand, lien retour qui manquait), phrase dans l'article
+  devenir marchand.
+- Remesurer « sourcing auto », « sourcing automobile » et vérifier que « sourcing vo » reste sur le hub,
+  quatre semaines après la fusion.
