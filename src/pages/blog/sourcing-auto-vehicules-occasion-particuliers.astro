@@ -1,0 +1,512 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import CalendlyWidget from "../../components/CalendlyWidget.astro";
+import SubPageCTA from "../../components/SubPageCTA.astro";
+import { APP_LOGIN_URL } from "../../lib/api";
+import "../../styles/global.css";
+
+const title =
+  "Sourcing auto : où trouver ses véhicules d'occasion et tenir un flux régulier | Auto-Prospect";
+const description =
+  "Reprises, enchères, confrères, import, particuliers : les cinq sources d'un marchand VO comparées, puis la méthode pour calculer et tenir un flux d'achats régulier auprès des particuliers.";
+
+const datePublished = "2026-11-29";
+const dateModified = "2026-11-29";
+
+const siteOrigin = Astro.site?.origin ?? "https://auto-prospect.fr";
+const canonical = `${siteOrigin}/blog/sourcing-auto-vehicules-occasion-particuliers/`;
+
+const linkAttrs = { target: "_blank", rel: "noopener noreferrer" };
+
+// Les cinq sources d'approvisionnement : comparaison qualitative, sans chiffre de marché.
+const sources5 = [
+  {
+    source: "Reprises",
+    acces: "Seulement si vous vendez déjà",
+    regularite: "Suit vos ventes, pas vos besoins",
+    prix: "Négocié dans la vente, souvent serré",
+    effort: "Faible",
+  },
+  {
+    source: "Enchères professionnelles",
+    acces: "Inscription comme professionnel",
+    regularite: "Bonne, volumes de flottes et de loueurs",
+    prix: "Prix de marché, frais acheteur en plus",
+    effort: "Moyen, achat souvent sans essai",
+  },
+  {
+    source: "Confrères et négociants",
+    acces: "Réseau à construire",
+    regularite: "Irrégulière",
+    prix: "Marge déjà prise par l'intermédiaire",
+    effort: "Faible par véhicule",
+  },
+  {
+    source: "Import",
+    acces: "Ouvert, démarches administratives",
+    regularite: "Bonne sur certains segments",
+    prix: "Variable, frais et délais à intégrer",
+    effort: "Élevé",
+  },
+  {
+    source: "Particuliers",
+    acces: "Ouvert dès le premier jour",
+    regularite: "La plus large, si le flux est organisé",
+    prix: "Le plus souvent sous le prix professionnel",
+    effort: "Élevé à la main, faible si automatisé",
+  },
+];
+
+// Étapes de la méthode : chaque étape est aussi un HowToStep dans le JSON-LD.
+const etapes = [
+  {
+    nom: "Fixer un objectif d'achats par semaine",
+    texte:
+      "Partez de ce que vous savez vendre : nombre de véhicules par mois, segments, budget d'achat. L'objectif d'achats découle du rythme de vente, pas l'inverse.",
+  },
+  {
+    nom: "Remonter l'entonnoir avec vos propres taux",
+    texte:
+      "Mesurez trois taux sur quatre semaines : réponses par vendeur contacté, rendez-vous par réponse, achats par rendez-vous. Divisez votre objectif d'achats par leur produit : vous obtenez le nombre de vendeurs à contacter chaque semaine.",
+  },
+  {
+    nom: "Découper le volume en recherches précises",
+    texte:
+      "Une recherche par segment et par zone : marque ou modèle, années, kilométrage plafond, prix maximal, départements. Vérifiez que chaque recherche produit assez d'annonces pour nourrir l'entonnoir.",
+  },
+  {
+    nom: "Contacter dans la journée, sur le bon canal",
+    texte:
+      "Le vendeur répond au premier professionnel crédible qui le contacte. Messagerie de la plateforme par défaut, WhatsApp ou message vocal quand un numéro est affiché.",
+  },
+  {
+    nom: "Relire les chiffres chaque semaine",
+    texte:
+      "Le taux qui baisse désigne l'étape à corriger : le message si les réponses chutent, le tri par prix si les rendez-vous n'aboutissent pas, le périmètre si le volume manque.",
+  },
+];
+
+const faq = [
+  {
+    q: "Qu'est-ce que le sourcing auto pour un marchand de véhicules d'occasion ?",
+    a: "Le sourcing auto, ou sourcing VO, désigne l'ensemble des moyens qu'un marchand, un négociant ou un mandataire utilise pour trouver les véhicules qu'il achète : reprises, enchères professionnelles, confrères, import et vendeurs particuliers. C'est l'étape qui fixe le prix d'achat, donc la marge possible à la revente.",
+  },
+  {
+    q: "Quelle est la meilleure source de véhicules d'occasion pour un marchand indépendant ?",
+    a: "Il n'y en a pas une seule, mais les particuliers sont la source la plus large et la seule accessible dès le premier jour. Selon AAA Data, les véhicules de plus de cinq ans s'échangent à 55 % entre particuliers, et ces ventes passent par Leboncoin, AutoScout24 et La Centrale. Les reprises et les enchères complètent ce flux quand l'activité est installée.",
+  },
+  {
+    q: "Combien de vendeurs particuliers faut-il contacter pour acheter un véhicule ?",
+    a: "Aucun ratio universel ne tient : il dépend du segment, de la zone, du prix visé et de la qualité du message. Mesurez vos propres taux sur quatre semaines (réponses par contact, rendez-vous par réponse, achats par rendez-vous) et divisez votre objectif d'achats par leur produit. Le résultat est le nombre de vendeurs à contacter par semaine.",
+  },
+  {
+    q: "Comment savoir si une annonce de particulier vaut la peine d'être contactée ?",
+    a: "Comparez son prix à celui des véhicules équivalents (même modèle, année, kilométrage proche, même région). Dans les données internes Auto-Prospect (35 122 annonces de particuliers, 1er juin au 25 septembre 2026), 30,3 % des annonces dont le prix a pu être estimé sont sous le prix du marché : le tri par prix passe avant le contact.",
+  },
+  {
+    q: "Le sourcing auprès des particuliers peut-il être automatisé ?",
+    a: "Oui sur les étapes répétitives : la détection des annonces selon vos critères, la comparaison au prix du marché, le premier message aux vendeurs, les relances et le suivi dans un CRM. Auto-Prospect prend en charge ces étapes sur Leboncoin, AutoScout24 et La Centrale. La visite, l'expertise et la négociation restent à votre main.",
+  },
+  {
+    q: "Le sourcing VO auprès des particuliers est-il légal depuis la loi du 11 août 2026 ?",
+    a: "Répondre à une annonce publiée par un particulier pour lui proposer d'acheter son véhicule n'est pas la même chose que l'appeler à froid pour lui vendre un service. Les règles applicables canal par canal sont détaillées dans notre article sur la loi du 11 août 2026 et le démarchage des vendeurs particuliers.",
+  },
+];
+
+const sources = [
+  {
+    label: "AAA Data, « Marché automobile français 2025 : les grandes tendances » (juin 2026)",
+    url: "https://www.aaa-data.fr/actualites/marche-automobile-francais-2025-grandes-tendances/",
+  },
+  {
+    label: "leboncoin, espace presse Automobile, communiqué du 2 janvier 2026",
+    url: "https://presse.leboncoincorporate.com/automobile.html",
+  },
+  {
+    label: "L'argus, « Leboncoin lance une offre pour faciliter le sourcing VO des pros » (avril 2022)",
+    url: "https://www.largus.fr/pros/actualite-automobile/leboncoin-lance-une-offre-pour-faciliter-le-sourcing-vo-des-pros-10902409.html",
+  },
+  {
+    label: "Auto-Prospect, 16 statistiques sur les annonces de particuliers en 2026 (35 122 annonces, juin à septembre 2026)",
+    url: "/blog/statistiques-annonces-voitures-occasion-particuliers-2026/",
+  },
+];
+
+const jsonLd = [
+  {
+    "@type": "BlogPosting",
+    "headline": "Sourcing auto : où trouver ses véhicules d'occasion et comment tenir un flux régulier chez les particuliers",
+    "description": description,
+    "url": canonical,
+    "mainEntityOfPage": canonical,
+    "datePublished": datePublished,
+    "dateModified": dateModified,
+    "inLanguage": "fr-FR",
+    "author": { "@type": "Organization", "name": "L'équipe Auto-Prospect", "url": siteOrigin },
+    "publisher": { "@type": "Organization", "name": "Auto-Prospect", "url": siteOrigin, "logo": `${siteOrigin}/logo.svg` },
+  },
+  {
+    "@type": "HowTo",
+    "name": "Comment tenir un flux régulier d'achats de véhicules auprès des particuliers",
+    "step": etapes.map((e, i) => ({
+      "@type": "HowToStep",
+      "position": i + 1,
+      "name": e.nom,
+      "text": e.texte,
+    })),
+  },
+  {
+    "@type": "FAQPage",
+    "mainEntity": faq.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": `${siteOrigin}/` },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${siteOrigin}/blog/` },
+      { "@type": "ListItem", "position": 3, "name": "Sourcing auto", "item": canonical },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+  <Navbar />
+  <main class="mx-auto max-w-3xl px-4 pt-32 pb-20 sm:px-6 lg:px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest text-accent">
+      <a href="/blog/" class="text-text-secondary transition-colors hover:text-text">Blog</a>
+      <span class="text-text-secondary"> / </span>Méthode
+    </p>
+    <h1 class="mt-3 text-3xl font-bold sm:text-4xl">
+      Sourcing auto : où trouver ses véhicules d'occasion et comment tenir un flux régulier chez les particuliers
+    </h1>
+    <p class="mt-4 text-sm text-text-secondary">
+      Par <span class="font-semibold text-text">L'équipe Auto-Prospect</span>. Publié le 29 novembre 2026.
+    </p>
+
+    <div class="mt-8 rounded-2xl border border-border bg-card p-6">
+      <p class="text-sm font-semibold">En bref</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-text-secondary">
+        <li>
+          Un marchand VO a cinq sources de véhicules : <strong class="text-text">reprises, enchères professionnelles,
+          confrères, import et particuliers</strong>. Seuls les particuliers sont accessibles dès le premier jour et en
+          volume.
+        </li>
+        <li>
+          Le gisement est réel : les véhicules de plus de cinq ans s'échangent à 55 % entre particuliers (AAA Data), et
+          30,3 % des annonces de particuliers dont le prix a pu être estimé sont sous le marché (données internes
+          Auto-Prospect, 35 122 annonces, juin à septembre 2026).
+        </li>
+        <li>
+          Ce qui manque aux marchands, ce n'est pas l'accès, c'est la régularité. Elle se calcule : objectif d'achats
+          divisé par vos taux de réponse, de rendez-vous et d'achat, égale le nombre de vendeurs à contacter chaque
+          semaine.
+        </li>
+        <li>
+          Un flux régulier repose sur des recherches précises, un contact dans la journée et une relecture des chiffres
+          chaque semaine.
+        </li>
+      </ul>
+    </div>
+
+    <div class="mt-10 space-y-12 text-text-secondary">
+      <!-- 1. Les cinq sources -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Où un marchand VO trouve-t-il ses véhicules ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Le sourcing, c'est l'étape où se fixe le prix d'achat. Tout le reste, préparation, mise en ligne, vente, ne fait
+          que révéler la marge prise ou perdue à ce moment-là. Un marchand, un négociant ou un mandataire dispose de cinq
+          sources, qui ne demandent ni le même accès ni le même travail.
+        </p>
+        <div class="mt-5 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-border">
+                <th class="py-3 pr-4 font-medium">Source</th>
+                <th class="py-3 pr-4 font-medium">Accès</th>
+                <th class="py-3 pr-4 font-medium">Régularité</th>
+                <th class="py-3 pr-4 font-medium">Prix d'achat</th>
+                <th class="py-3 font-medium">Travail</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {
+                sources5.map((s) => (
+                  <tr>
+                    <td class="py-3 pr-4 font-medium text-text">{s.source}</td>
+                    <td class="py-3 pr-4">{s.acces}</td>
+                    <td class="py-3 pr-4">{s.regularite}</td>
+                    <td class="py-3 pr-4">{s.prix}</td>
+                    <td class="py-3">{s.effort}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="mt-8 font-semibold text-text">Les reprises : un flux qui suit vos ventes</h3>
+        <p class="mt-2 leading-relaxed">
+          La reprise arrive avec une vente : le client laisse son véhicule en échange d'une remise. C'est la source la plus
+          simple, mais elle dépend entièrement de votre volume de ventes et ne choisit pas les modèles à votre place. Elle
+          complète un stock, elle ne le construit pas.
+        </p>
+
+        <h3 class="mt-6 font-semibold text-text">Les enchères professionnelles : du volume, au prix du marché</h3>
+        <p class="mt-2 leading-relaxed">
+          Les ventes aux enchères réservées aux professionnels écoulent des véhicules de flottes, de loueurs et de
+          financements arrivés à terme. Le volume est régulier et les véhicules souvent récents. En contrepartie, le prix
+          se forme entre professionnels, des frais acheteur s'ajoutent, et l'achat se fait en général sur rapport
+          d'expertise, sans essai. Ce sont les acheteurs les mieux équipés qui y gagnent.
+        </p>
+
+        <h3 class="mt-6 font-semibold text-text">Les confrères et négociants : rapide, mais la marge est déjà prise</h3>
+        <p class="mt-2 leading-relaxed">
+          Acheter à un confrère ou à un négociant VO dépanne quand un client attend un modèle précis. Le véhicule est
+          disponible tout de suite, mais un intermédiaire a déjà pris sa part. C'est une source d'appoint, rarement une
+          source de marge.
+        </p>
+
+        <h3 class="mt-6 font-semibold text-text">L'import : des segments précis, beaucoup de démarches</h3>
+        <p class="mt-2 leading-relaxed">
+          Certains segments se trouvent mieux à l'étranger. L'import demande en revanche du temps et des démarches :
+          transport, quitus fiscal pour un véhicule venu de l'Union européenne, immatriculation française, malus éventuel.
+          Il se pratique sur des segments que l'on connaît par cœur, pas pour remplir un parc au quotidien.
+        </p>
+
+        <h3 class="mt-6 font-semibold text-text">Les particuliers : la source la plus large</h3>
+        <p class="mt-2 leading-relaxed">
+          Selon AAA Data, 5,4 millions de véhicules d'occasion ont changé de main en France en 2025, et ceux de plus de
+          cinq ans s'échangent à 55 % entre particuliers. Leboncoin annonçait, dans son communiqué du 2 janvier 2026, plus
+          de 700 000 véhicules en ligne dont plus de 400 000 de professionnels : il reste de l'ordre de 300 000 annonces
+          de particuliers sur cette seule plateforme, sans compter AutoScout24 et La Centrale. C'est la seule source
+          ouverte à un marchand qui démarre, et la seule dont le volume dépasse largement ce qu'un professionnel peut
+          acheter.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Vous n'y êtes pas seul. Une enquête Leboncoin relayée par L'argus en 2022 indiquait que 42 % des professionnels
+          clients de la plateforme cherchaient déjà à acheter auprès de particuliers. La différence ne se fait donc pas
+          sur l'accès, mais sur la régularité et la vitesse. C'est l'objet de la suite de cet article. Pour les démarches
+          qui précèdent le premier achat, voir notre guide pour
+          <a href="/blog/devenir-marchand-automobile/" {...linkAttrs} class="text-accent hover:underline">devenir marchand automobile</a>.
+        </p>
+      </section>
+
+      <!-- 2. Pourquoi le sourcing chez les particuliers est irrégulier -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Pourquoi le sourcing auprès des particuliers est-il si irrégulier ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          La plupart des marchands qui achètent aux particuliers connaissent le même cycle : une semaine pleine, deux
+          semaines creuses. Le creux vient rarement du marché. Il vient de la façon dont le sourcing est mené.
+        </p>
+        <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
+          <li>
+            <strong class="text-text">Le sourcing passe après la vente.</strong> Les jours de livraison, d'expertise ou de
+            paperasse, personne ne regarde les annonces. Le parc se vide trois semaines plus tard.
+          </li>
+          <li>
+            <strong class="text-text">Le volume de contacts n'est pas piloté.</strong> Sans objectif chiffré, on contacte
+            « ce qu'on a vu », c'est-à-dire beaucoup un lundi calme et rien un jeudi chargé.
+          </li>
+          <li>
+            <strong class="text-text">Les bonnes annonces partent vite.</strong> Une annonce sous le marché reçoit ses
+            premiers contacts dans les heures qui suivent sa publication. Un passage le soir arrive après les autres.
+          </li>
+          <li>
+            <strong class="text-text">Le contact est bloqué par le canal.</strong> Sur Leboncoin, 47,9 % des annonces de
+            particuliers affichent un numéro de téléphone (données internes Auto-Prospect, 32 436 annonces Leboncoin, juin
+            à septembre 2026). Pour plus de la moitié, le premier contact passe donc par la messagerie de la plateforme, et
+            un marchand qui n'appelle que les numéros affichés ignore la majorité du gisement.
+          </li>
+          <li>
+            <strong class="text-text">Les relances s'oublient.</strong> Un vendeur qui n'a pas répondu le premier jour
+            est souvent perdu faute de suivi, alors qu'il aurait pu baisser son prix la semaine suivante.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. La méthode -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Comment tenir un flux d'achats régulier auprès des particuliers ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          La régularité ne dépend pas de la chance. Elle se calcule à partir de vos propres chiffres, puis se tient avec
+          une routine. Cinq étapes.
+        </p>
+        <ol class="mt-5 space-y-3">
+          {
+            etapes.map((e, i) => (
+              <li class="rounded-xl border border-border bg-card p-5">
+                <p class="font-semibold text-text">{i + 1}. {e.nom}</p>
+                <p class="mt-2 text-sm leading-relaxed">{e.texte}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <h3 class="mt-8 font-semibold text-text">Comment calculer le nombre de vendeurs à contacter chaque semaine ?</h3>
+        <p class="mt-2 leading-relaxed">
+          Le calcul tient en une ligne. Prenez votre objectif d'achats par semaine et divisez-le par le produit de vos trois
+          taux : réponses par vendeur contacté, rendez-vous par réponse, achats par rendez-vous. Ces taux sont les vôtres,
+          pas ceux d'un confrère : ils dépendent de votre segment, de votre zone, de votre message et de votre prix. Il
+          faut quatre semaines de suivi pour qu'ils soient fiables.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Un exemple, avec des taux fictifs choisis pour illustrer le calcul. Vous voulez acheter deux véhicules par
+          semaine. Sur un mois, un vendeur sur quatre vous a répondu, une réponse sur trois a donné un rendez-vous, et un
+          rendez-vous sur deux a fini en achat. Le produit des trois taux vaut 1/4 × 1/3 × 1/2, soit 1/24 : il vous faut
+          contacter 2 × 24 = <strong class="text-text">48 vendeurs par semaine</strong>, soit une dizaine par jour ouvré.
+          Si vos recherches ne produisent pas 48 annonces au bon prix chaque semaine, le problème est le périmètre, pas
+          le message.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Ces trois taux se suivent naturellement dans un pipeline d'achat : détecté, contacté, en discussion,
+          rendez-vous, acheté, perdu. Le détail des étapes et des indicateurs est dans notre
+          <a href="/blog/crm-automobile-marchand-vo/" {...linkAttrs} class="text-accent hover:underline">guide du CRM automobile pour marchand VO</a>.
+        </p>
+
+        <h3 class="mt-6 font-semibold text-text">Comment découper ce volume en recherches ?</h3>
+        <p class="mt-2 leading-relaxed">
+          Une recherche par segment que vous savez revendre, et par zone où vous acceptez de vous déplacer. Un mandataire
+          crée une recherche par mandat client, un marchand une recherche par ligne de parc. Pour chaque recherche,
+          regardez combien d'annonces sortent par semaine, et combien sont sous le prix du marché : dans nos données, la
+          part des annonces sous le marché varie de 46,1 % pour les véhicules d'avant 2007 à 23,3 % pour ceux de 2022 et
+          après. Un segment récent demande donc plus d'annonces pour le même nombre de bonnes affaires.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Les baisses de prix sont une deuxième porte d'entrée. 23,9 % des annonces de véhicules de 2022 et plus ont
+          baissé pendant leur diffusion, contre 9,9 % sur l'ensemble (données internes Auto-Prospect, 35 122 annonces, 1er
+          juin au 25 septembre 2026). Une annonce trop chère aujourd'hui peut devenir la bonne affaire de la semaine
+          prochaine : gardez-la sous surveillance plutôt que de l'écarter.
+        </p>
+
+        <h3 class="mt-6 font-semibold text-text">Comment contacter assez vite sans y passer la journée ?</h3>
+        <p class="mt-2 leading-relaxed">
+          Le premier message part dans la journée de publication, sur le canal que le vendeur a ouvert : la messagerie
+          de la plateforme par défaut, WhatsApp ou un message vocal sur répondeur quand un numéro est affiché. Il dit qui
+          vous êtes, ce que vous avez lu dans l'annonce et ce que vous proposez, sans prix. La méthode complète, canal par
+          canal et avec un modèle de message, est dans notre guide de la
+          <a href="/blog/prospection-automobile-methode/" {...linkAttrs} class="text-accent hover:underline">prospection automobile auprès des vendeurs particuliers</a>,
+          et le choix entre WhatsApp et vocal est détaillé dans
+          <a href="/blog/whatsapp-message-vocal-vendeurs-particuliers-voiture/" {...linkAttrs} class="text-accent hover:underline">WhatsApp et message vocal pour contacter les vendeurs</a>.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          À la main, une dizaine de contacts par jour reste tenable sur une seule recherche. Au-delà, ou sur plusieurs
+          zones, c'est le temps passé à surveiller et à écrire qui fait sauter la régularité, d'où la question de
+          l'<a href="/blog/pige-manuelle-ou-automatisee/" {...linkAttrs} class="text-accent hover:underline">organisation de la pige, manuelle ou automatisée</a>.
+        </p>
+
+        <h3 class="mt-6 font-semibold text-text">Quels chiffres relire chaque semaine ?</h3>
+        <p class="mt-2 leading-relaxed">
+          Quatre chiffres suffisent : le nombre de vendeurs contactés, le taux de réponse, le taux de rendez-vous, le
+          nombre d'achats. Comparez-les à la semaine précédente et à votre objectif. Un taux de réponse qui baisse appelle
+          un autre message ou un autre canal. Des rendez-vous qui n'aboutissent pas désignent un tri par prix trop large.
+          Un volume de contacts insuffisant demande d'élargir une recherche ou d'en ouvrir une nouvelle.
+        </p>
+      </section>
+
+      <!-- CTA intermédiaire contextualisé -->
+      <aside class="rounded-2xl border border-accent/30 bg-gradient-to-b from-accent/10 to-transparent p-6 sm:p-8">
+        <p class="text-lg font-bold text-text">Un flux de vendeurs chaque semaine, sans y passer vos journées</p>
+        <p class="mt-2 leading-relaxed">
+          Auto-Prospect détecte chaque jour les annonces de particuliers sur Leboncoin, AutoScout24 et La Centrale selon
+          vos recherches, signale les pépites sous le prix du marché, contacte les vendeurs par messagerie Leboncoin,
+          WhatsApp ou message vocal, et suit chaque prospect dans un CRM intégré. Chaque vendeur contacté pour vous n'est
+          démarché pour aucun autre client.
+        </p>
+        <div class="mt-5">
+          <a
+            href={APP_LOGIN_URL}
+            {...linkAttrs}
+            data-cta="blog-sourcing-auto"
+            class="inline-block rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-bg shadow-lg shadow-accent/25 transition-all hover:bg-accent-hover hover:shadow-accent/40"
+          >
+            Essayer gratuitement pendant 5 jours
+          </a>
+        </div>
+      </aside>
+
+      <!-- 4. Particuliers et autres sources -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Faut-il abandonner les autres sources pour les particuliers ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Non. Les sources se complètent. Un marchand installé garde ses reprises, achète aux enchères les véhicules
+          récents qu'un particulier vend rarement, et dépanne un client chez un confrère. Les particuliers forment le socle
+          parce qu'ils sont la seule source dont vous pilotez le volume : plus de recherches, plus de contacts, plus
+          d'achats. Les autres sources suivent vos ventes ou le calendrier des vendeurs professionnels.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Une règle simple : fixez votre objectif d'achats total, déduisez ce que les reprises et les autres sources vous
+          apportent en moyenne, et confiez le reste aux particuliers. C'est ce reste que le calcul de l'entonnoir
+          transforme en nombre de vendeurs à contacter. Pour une agence de dépôt-vente, la même logique s'applique, avec
+          un ordre de contact précis décrit dans notre article
+          <a href="/blog/depot-vente-automobile-achat-revente-loi-2026/" {...linkAttrs} class="text-accent hover:underline">dépôt-vente ou achat-revente depuis la loi de 2026</a>.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Les règles de contact ont changé le 11 août 2026 pour les appels de prospection vers les consommateurs. Ce
+          que cela implique quand vous répondez à une annonce est détaillé dans notre article sur
+          <a href="/blog/loi-11-aout-2026-demarchage-prospection-vendeurs-particuliers/" {...linkAttrs} class="text-accent hover:underline">la loi sur le démarchage et les vendeurs particuliers</a>.
+          Pour voir comment Auto-Prospect organise ce flux pour un parc VO, consultez notre
+          <a href="/solutions/marchand-vehicules-occasion/" {...linkAttrs} class="text-accent hover:underline">solution de sourcing VO pour marchands</a>.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">Questions fréquentes sur le sourcing auto</h2>
+        <div class="mt-4">
+          {
+            faq.map((f) => (
+              <details class="group border-b border-border py-2">
+                <summary class="flex cursor-pointer items-center justify-between py-3 text-sm font-medium text-text sm:text-base [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span class="ml-4 text-text-secondary transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <p class="pb-4 text-sm leading-relaxed">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Sources -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">Sources</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+          {
+            sources.map((s) => (
+              <li>
+                <a href={s.url} {...linkAttrs} class="text-accent hover:underline">{s.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-3 text-xs">
+          Les chiffres « données internes Auto-Prospect » portent sur 35 122 annonces de particuliers relevées sur
+          Leboncoin, AutoScout24 et La Centrale entre le 1er juin et le 25 septembre 2026. Les taux de l'exemple de calcul
+          sont fictifs et servent à illustrer la méthode ; ils ne constituent pas une statistique de marché.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <SubPageCTA
+    title="Remplissez votre parc chaque semaine"
+    subtitle="Détection automatique, contact des vendeurs et CRM intégré, dès 69 € HT/mois. Essai gratuit 5 jours."
+  />
+  <Footer />
+  <CalendlyWidget />
+</Layout>

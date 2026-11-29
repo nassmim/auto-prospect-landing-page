@@ -21,6 +21,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "sourcing-auto-vehicules-occasion-particuliers",
+    title: "Sourcing auto : où trouver ses véhicules d'occasion et comment tenir un flux régulier chez les particuliers",
+    description:
+      "Reprises, enchères, confrères, import, particuliers : les cinq sources d'un marchand VO comparées, puis la méthode pour calculer et tenir un flux d'achats régulier auprès des particuliers.",
+    category: "Méthode",
+    datePublished: "2026-11-29",
+  },
+  {
     slug: "devenir-marchand-automobile",
     title: "Devenir marchand automobile : démarches, outils et premiers achats auprès des particuliers",
     description:
