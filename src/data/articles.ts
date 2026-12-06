@@ -90,9 +90,10 @@ export const articles: Article[] = [
     slug: "crm-automobile-marchand-vo",
     title: "CRM automobile pour marchand VO : suivre ses achats auprès des particuliers",
     description:
-      "Étapes du pipeline d'achat, fiche prospect vendeur, relances, indicateurs et critères de choix : comment un marchand VO ou un mandataire suit ses achats auprès des particuliers, du tableur au CRM intégré à la prospection.",
+      "CRM de concession, logiciel de stock VO ou CRM d'achat : lequel suit vraiment vos achats auprès des particuliers ? Pipeline en cinq étapes, fiche vendeur, relances, indicateurs et critères de choix pour un marchand VO ou un mandataire.",
     category: "Guide",
     datePublished: "2026-09-27",
+    dateModified: "2026-12-06",
   },
   {
     slug: "statistiques-annonces-voitures-occasion-particuliers-2026",
