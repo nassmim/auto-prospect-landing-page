@@ -6,14 +6,14 @@ import CalendlyWidget from "../../components/CalendlyWidget.astro";
 import SubPageCTA from "../../components/SubPageCTA.astro";
 import "../../styles/global.css";
 
-const title = "CRM automobile intégré : pipeline de vente Kanban — Auto-Prospect";
+const title = "Pipeline Kanban intégré à la prospection : suivi des vendeurs | Auto-Prospect";
 const description =
   "Un CRM pensé pour les revendeurs auto : pipeline Kanban de la détection d'annonce à l'achat du véhicule, suivi des relances, travail en équipe. Intégré à la prospection, sans outil externe.";
 
 const faq = [
   {
     q: "Qu'est-ce que le pipeline de vente d'Auto-Prospect ?",
-    a: "C'est un CRM Kanban intégré, conçu pour l'achat-revente automobile. Chaque vendeur contacté devient une carte que vous déplacez d'étape en étape : annonce détectée, vendeur contacté, en négociation, rendez-vous, véhicule acheté.",
+    a: "C'est un CRM Kanban intégré, conçu pour l'achat-revente automobile. Chaque vendeur devient une carte qui passe d'étape en étape : Nouveau (annonce détectée), Contacté, Relance, puis Gagné (véhicule acheté) ou Perdu.",
   },
   {
     q: "Ai-je besoin d'un CRM externe en plus d'Auto-Prospect ?",
@@ -64,7 +64,7 @@ const jsonLd = [
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <span class="text-sm font-semibold uppercase tracking-widest text-accent">Fonctionnalité</span>
         <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-          Un <span class="bg-gradient-to-r from-accent to-amber-400 bg-clip-text text-transparent">CRM automobile</span> intégré à votre prospection
+          Un <span class="bg-gradient-to-r from-accent to-amber-400 bg-clip-text text-transparent">pipeline d'achat</span> intégré à votre prospection
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg text-text-secondary">
           Auto-Prospect intègre un pipeline de vente Kanban pensé pour l'achat-revente automobile : chaque
@@ -88,6 +88,11 @@ const jsonLd = [
           acheter des véhicules — et ils vivent en dehors de votre outil de prospection, avec des exports et de
           la saisie manuelle à la clé.
         </p>
+        <p class="mt-4 leading-relaxed text-text-secondary">
+          Étapes du pipeline, fiche vendeur, relances, différence avec un logiciel de gestion de stock : tout est
+          détaillé dans notre guide du
+          <a href="/blog/crm-automobile-marchand-vo/" class="text-accent hover:underline">CRM automobile</a> pour marchand VO.
+        </p>
       </div>
     </section>
 
@@ -98,9 +103,9 @@ const jsonLd = [
           Le pipeline d'Auto-Prospect est directement branché sur la
           <a href="/fonctionnalites/recherche-annonces-automatisee/" class="text-accent hover:underline">détection d'annonces</a>
           et le <a href="/fonctionnalites/contact-vocal-automatique/" class="text-accent hover:underline">contact automatique des vendeurs</a> :
-          chaque annonce détectée et chaque vendeur contacté entrent dans le tableau sans aucune saisie. Vous
-          déplacez ensuite les cartes au fil de la négociation — contacté, en discussion, rendez-vous,
-          véhicule acheté — et vous voyez d'un coup d'œil ce qui doit être relancé.
+          chaque annonce détectée et chaque vendeur contacté entrent dans le tableau sans aucune saisie. Les
+          cartes avancent au fil des échanges, de Nouveau à Contacté puis Relance, jusqu'à Gagné ou Perdu, et
+          vous voyez d'un coup d'œil ce qui doit être relancé.
         </p>
         <ul class="mt-8 space-y-4">
           <li class="flex items-start gap-3">
