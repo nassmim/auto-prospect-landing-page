@@ -196,3 +196,50 @@
   Une fois les PR #60 et #62 fusionnées, trois items ouverts : la retouche CRM, item-004,
   item-010, soit trois semaines à la cadence d'un article par semaine. Ordre conseillé :
   retouche CRM, item-004, item-010.
+
+## 2026-12-07 : cycle du lundi (Search Console 2026-11-07 → 2026-12-04)
+
+- Articles du blog : tous les articles fusionnés ont des impressions et les trois dont
+  l'indexation posait problème sont désormais « Submitted and indexed » (inspections du
+  2026-12-07, exploration du 2026-12-01) : `/blog/prospection-automobile-methode/`
+  (79 impressions, position 5,8), `/blog/whatsapp-message-vocal-vendeurs-particuliers-voiture/`
+  (19, position 7,4), `/blog/pige-manuelle-ou-automatisee/` (5, position 8). Les retouches
+  d'indexation de l'article méthode et de l'article WhatsApp, prévues au cycle du 2026-11-30,
+  ne sont donc plus nécessaires. Article Leboncoin 861 impressions (0 la période d'avant),
+  position 6,3, 6 clics ; article CRM 473 (420), position 16,5, 1 clic ; dépôt-vente 254 (0),
+  position 5,8, 5 clics ; rappel des vendeurs 197 (66), position 7,4, 3 clics ; devenir
+  marchand 144 (0), position 7, 2 clics ; loi 143 (181), position 5,7, 2 clics ; statistiques
+  115 (102), position 4,9, zéro clic contre 4 ; sourcing auto 109 (0), position 7,7, 1 clic.
+- Requêtes qui montent sans article dédié : « prospection automatique » (108, position 37,7,
+  page d'accueil), « autozopyxpro.fr » (60), « pigeauto » (51). Même arbitrage qu'au
+  2026-11-30 : écartée (générique), écartée (navigation vers un autre site), variante
+  rattachée au hub pige. « call center automobile » (23, contre 6) et ses variantes restent
+  hors cible. Les longues questions de particuliers sur le prix de leur voiture continuent de
+  monter sur `/fonctionnalites/analyse-prix-marche` (421 impressions, 1 clic) : hors cible.
+  Aucun nouvel article créé depuis la Search Console.
+- Prompts IA (Perplexity, 6 posés) : 6 sur 6 citent Auto-Prospect, pour la première fois.
+  Le prompt pige est cité pour la première fois (à zéro depuis septembre). Prospelia est cité
+  à côté sur le prompt WhatsApp ou vocal, AlertDeals sur les véhicules sous-cotés. Sur le
+  prompt CRM, Perplexity recommande d'abord un logiciel de stock VO. Aucun item créé depuis
+  les prompts.
+- Propriétaires désignés : « pige auto », « pige automobile », « pigeauto » →
+  `/solutions/pige-automobile` (413 impressions sur 417, position 3,9) ; « crm automobile » →
+  `/blog/crm-automobile-marchand-vo` (165, position 18,7, contre 15 en position 48,7 pour
+  `/fonctionnalites/crm-pipeline-vente/`) ; « prospection automobile » → page d'accueil (68,
+  position 6,1, 2 clics ; l'article CRM 15 en position 25,3, sans clic, pas de cannibalisation
+  active) ; « sourcing automobile », « sourcing auto » →
+  `/blog/sourcing-auto-vehicules-occasion-particuliers/` ; « sourcing vo » →
+  `/solutions/marchand-vehicules-occasion/` (27, position 9,9) ; « leboncoin, envoyer un
+  message », « message automatique le bon coin » →
+  `/blog/contacter-vendeurs-leboncoin-automatiquement/` ; « marchand automobile » →
+  `/blog/devenir-marchand-automobile/` (18, position 5,5).
+- Statut à faire : retouche du title et de la meta du hub pige pour le taux de clic sur
+  « pige auto » (item agent-2026-50-refresh-001, lot `agent-2026-50-refresh`). La retouche
+  CRM est livrée en PR #66, en attente de fusion, remesure quatre semaines après la fusion.
+- Statut à faire, après la retouche du hub pige : retouche de l'article de statistiques
+  (position 4,9, zéro clic sur 28 jours) avec la mise à jour trimestrielle de ses chiffres,
+  si l'accès aux données internes est disponible ; puis title et meta de l'article Leboncoin
+  (861 impressions, position 6,3, moins de 1 % de clics), une fois sa position stabilisée.
+- File : une fois la PR #66 fusionnée, deux items ouverts, item-010 et la retouche du hub
+  pige, soit deux semaines à la cadence d'une livraison par semaine. Ordre conseillé : la
+  retouche du hub pige, puis item-010.
