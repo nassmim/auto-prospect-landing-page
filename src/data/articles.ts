@@ -21,6 +21,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "alertdeals-auto-prospect-outils-complementaires",
+    title: "AlertDeals et Auto-Prospect : repérer la bonne affaire, puis contacter le vendeur avant les autres",
+    description:
+      "Une bonne affaire repérée n'est pas un véhicule acheté. Ce que fait AlertDeals (alertes et estimation de marge), ce que fait Auto-Prospect (contact des vendeurs et CRM), et comment les faire travailler ensemble.",
+    category: "Outils",
+    datePublished: "2026-12-13",
+  },
+  {
     slug: "sourcing-auto-vehicules-occasion-particuliers",
     title: "Sourcing auto : où trouver ses véhicules d'occasion et comment tenir un flux régulier chez les particuliers",
     description:
