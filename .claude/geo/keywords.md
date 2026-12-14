@@ -230,7 +230,11 @@
   un nouvel article : la consigne est à ajouter à la retouche du hub déjà en file
   (agent-2026-50-refresh-001, PR #67) au moment de la produire. Prospelia reste cité sur le
   prompt WhatsApp ou vocal, AlertDeals sur les véhicules sous-cotés.
-- Propriétaires désignés (audit de cannibalisation du 2026-12-14, aucun conflit actif) :
+- Propriétaires désignés (audit de cannibalisation du 2026-12-14 ; un conflit limite sur
+  « prospection automobile » : page d'accueil 2 clics en position 6,8, article méthode 1 clic
+  en position 16,2, dont le title et le H1 commencent par « Prospection automobile : » ; on ne
+  touche à rien cette semaine vu les volumes, on revérifie le 2026-12-21 et, si les clics
+  restent partagés, on met en file une retouche du title de l'article méthode) :
   « pige auto », « pige automobile », « pigeauto » → `/solutions/pige-automobile` (456 des
   466 impressions de « pige auto », position 3,5) ; « crm automobile » →
   `/blog/crm-automobile-marchand-vo` (138, position 19,5, contre 15 en position 48,7 pour
