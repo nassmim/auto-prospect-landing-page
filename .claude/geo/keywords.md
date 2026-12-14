@@ -196,3 +196,59 @@
   Une fois les PR #60 et #62 fusionnées, trois items ouverts : la retouche CRM, item-004,
   item-010, soit trois semaines à la cadence d'un article par semaine. Ordre conseillé :
   retouche CRM, item-004, item-010.
+
+## 2026-12-14 : cycle du lundi (Search Console 2026-11-14 → 2026-12-11)
+
+- Articles du blog : les 11 articles fusionnés ont des impressions et sont indexés. Article
+  Leboncoin 1 217 impressions (19 la période d'avant), position 6,4, 8 clics ; article CRM 505
+  (487), position 15,5, 2 clics, et « crm automobile » recule à 138 impressions en position
+  19,5 sans clic (la retouche est en PR #66, pas encore fusionnée) ; dépôt-vente 314 (8),
+  position 5,6, 6 clics ; méthode 287 (16), position 3,6, 1 clic ; rappel des vendeurs 247
+  (94), position 7,6, 2 clics ; sourcing auto 168 (0), position 7,5, 3 clics ; devenir
+  marchand 167 (0), position 7,2, 3 clics ; statistiques 138 (88), position 5,2, zéro clic ;
+  loi 137 (161), position 6, 1 clic ; WhatsApp 26, position 7,3 ; pige manuelle ou
+  automatisée 8, position 7,5.
+- Requêtes qui montent sans article dédié : « prospection automatique » (103, position 31,5,
+  page d'accueil), « autozopyxpro.fr » (76), « recherche auto activée » et ses variantes (113
+  au total sur `/fonctionnalites/recherche-annonces-automatisee/`), « pigeauto » (54),
+  « sourcing vo » (39). Arbitrage : écartée (générique, même décision depuis le 2026-11-30),
+  écartée (navigation vers un autre site), écartée (libellé d'une alerte de particulier sur
+  une marketplace, intention grand public), rattachée au hub pige, rattachée au hub marchand
+  VO. Écartées aussi : les requêtes « 123automag.fr … » (requêtes de navigation vers un autre
+  site), les longues questions de particuliers sur le prix de leur voiture (toujours sur
+  `/fonctionnalites/analyse-prix-marche/`), « prospection flotte auto » (44, flottes
+  d'entreprise), « call center automobile » (26), « remarketing automobile » (24). Aucun
+  nouvel article créé depuis la Search Console.
+- Requête dans la cible qui monte sur une page existante : « message automatique leboncoin »
+  et ses variantes (29, position 9,4 à 14, zéro clic) sur l'article Leboncoin. « leboncoin,
+  envoyer un message » (176, position 6,9, zéro clic) y monte aussi, mais c'est une
+  intention de particulier : hors cible, à ne pas viser dans le title.
+- Prompts IA (Perplexity, 6 posés) : 5 sur 6 citent Auto-Prospect. Le prompt pige repasse à
+  zéro citation après une seule semaine citée : Perplexity y répond par un logiciel de
+  gestion administrative et de stock VO, en lisant « pige » comme « gestion ». C'est le même
+  glissement que sur le prompt CRM. Il appelle une phrase de définition sur le hub pige, pas
+  un nouvel article : la consigne est à ajouter à la retouche du hub déjà en file
+  (agent-2026-50-refresh-001, PR #67) au moment de la produire. Prospelia reste cité sur le
+  prompt WhatsApp ou vocal, AlertDeals sur les véhicules sous-cotés.
+- Propriétaires désignés (audit de cannibalisation du 2026-12-14, aucun conflit actif) :
+  « pige auto », « pige automobile », « pigeauto » → `/solutions/pige-automobile` (456 des
+  466 impressions de « pige auto », position 3,5) ; « crm automobile » →
+  `/blog/crm-automobile-marchand-vo` (138, position 19,5, contre 15 en position 48,7 pour
+  `/fonctionnalites/crm-pipeline-vente/`) ; « prospection automobile » → page d'accueil (74,
+  position 6,8, 2 clics ; l'article méthode 12 en position 16,2 et le hub pige 15 en
+  position 69 : pas de clics partagés) ; « sourcing auto », « sourcing automobile » →
+  `/blog/sourcing-auto-vehicules-occasion-particuliers/` ; « sourcing vo » →
+  `/solutions/marchand-vehicules-occasion/` (39, position 9,4) ; « message automatique
+  leboncoin », « comment contacter un vendeur sur le bon coin » →
+  `/blog/contacter-vendeurs-leboncoin-automatiquement/` ; « marchand automobile » →
+  `/blog/devenir-marchand-automobile/` (18, position 5,5).
+- Statut à faire : retouche du title, de la meta et d'un H2 de l'article Leboncoin pour
+  « message automatique Leboncoin » côté marchand (item agent-2026-51-refresh-001, lot
+  `agent-2026-51-refresh`), après la retouche du hub pige.
+- Statut à faire, sans date : retouche de l'article de statistiques (138 impressions,
+  position 5,2, zéro clic sur 28 jours) avec la mise à jour trimestrielle de ses chiffres.
+  Elle n'est pas mise en file tant que l'accès en lecture aux données internes n'est pas
+  disponible pendant le run : sans lui, aucun chiffre ne peut être mis à jour.
+- File : une fois les PR #65, #66, #67 et #68 fusionnées, deux items ouverts, la retouche du
+  hub pige puis la retouche de l'article Leboncoin, soit deux semaines à la cadence d'une
+  livraison par semaine.
