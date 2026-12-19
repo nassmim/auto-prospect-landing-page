@@ -10,13 +10,38 @@ import "../../styles/global.css";
 const title =
   "CRM automobile pour marchand VO : suivre ses achats auprès des particuliers | Auto-Prospect";
 const description =
-  "Les CRM automobiles suivent les acheteurs. Un marchand VO ou un mandataire doit d'abord suivre ses vendeurs : étapes du pipeline d'achat, fiche prospect, relances, indicateurs et critères de choix, du tableur au CRM intégré à la prospection.";
+  "Quel CRM automobile pour suivre ses achats de véhicules d'occasion ? CRM de concession, logiciel de stock VO ou CRM d'achat : la différence, le pipeline en cinq étapes, la fiche vendeur et les critères de choix d'un marchand VO.";
 
 const datePublished = "2026-09-27";
-const dateModified = "2026-09-27";
+const dateModified = "2026-12-06";
 
 const siteOrigin = Astro.site?.origin ?? "https://auto-prospect.fr";
 const canonical = `${siteOrigin}/blog/crm-automobile-marchand-vo/`;
+
+// Les liens du corps de l'article s'ouvrent dans un nouvel onglet.
+const linkAttrs = { target: "_blank", rel: "noopener noreferrer" };
+
+// CRM de concession, logiciel de stock VO, CRM d'achat : ce que chaque outil suit.
+const familles = [
+  {
+    outil: "CRM de concession",
+    suit: "Les acheteurs : demandes entrantes, essais, devis, financement, fidélisation",
+    commence: "Quand un client se manifeste",
+    achat: "Non : le vendeur particulier n'y entre pas sans saisie",
+  },
+  {
+    outil: "Logiciel de gestion de stock VO",
+    suit: "Les véhicules en parc : fiche, frais de remise en état, photos, publication, facturation",
+    commence: "Quand le véhicule est acheté",
+    achat: "Non : il démarre après l'achat",
+  },
+  {
+    outil: "CRM d'achat intégré à la prospection",
+    suit: "Les vendeurs : annonce repérée, messages envoyés, relances, rappels, issue",
+    commence: "Quand l'annonce est publiée",
+    achat: "Oui : c'est son seul objet",
+  },
+];
 
 // Étapes du pipeline d'achat : chaque étape est aussi un HowToStep dans le JSON-LD.
 const etapes = [
@@ -101,6 +126,10 @@ const criteres = [
 
 const faq = [
   {
+    q: "Quel CRM utiliser pour suivre ses achats de véhicules d'occasion ?",
+    a: "Un CRM d'achat, c'est-à-dire un pipeline où chaque fiche part d'une annonce de particulier et non d'un client acheteur. Les CRM de concession suivent les acheteurs et les logiciels de gestion de stock VO démarrent une fois le véhicule acheté : ni l'un ni l'autre ne suit le vendeur entre l'annonce et l'achat. Un tableur suffit au début ; au-delà d'une trentaine de contacts par semaine ou à plusieurs, un CRM relié à la détection des annonces et à l'envoi des messages évite toute saisie.",
+  },
+  {
     q: "Qu'est-ce qu'un CRM automobile pour un marchand VO ?",
     a: "C'est l'outil qui suit chaque véhicule que vous essayez d'acheter, de l'annonce repérée jusqu'à l'achat ou l'abandon. Il se distingue du CRM d'une concession, qui suit des acheteurs et des ventes. Pour un marchand de véhicules d'occasion ou un mandataire, le pipeline principal est un pipeline d'achat : nouveau, contacté, relance, gagné, perdu.",
   },
@@ -119,6 +148,14 @@ const faq = [
   {
     q: "Un CRM de concession convient-il à un marchand VO ?",
     a: "Pour la vente, oui : suivi des acheteurs, devis, stock, multidiffusion. Pour l'achat auprès des particuliers, rarement : ces outils ne savent pas qu'une annonce existe, ne suivent pas son prix et ne sont pas reliés aux messageries des marketplaces. Beaucoup de marchands combinent un logiciel de gestion VO pour la vente et un outil de prospection avec pipeline pour l'achat.",
+  },
+  {
+    q: "Un logiciel de gestion de stock VO peut-il remplacer un CRM d'achat ?",
+    a: "Non, les deux se suivent sans se recouvrir. Le logiciel de stock prend le véhicule à son entrée en parc : fiche, frais, publication, facturation. Le CRM d'achat couvre ce qui précède : l'annonce repérée, le vendeur contacté, les relances, le prix négocié. La fiche « Gagné » du pipeline d'achat devient la fiche d'entrée en stock.",
+  },
+  {
+    q: "Le besoin est-il le même pour un négociant VO et un mandataire ?",
+    a: "Le pipeline est le même, l'origine de la recherche change. Le marchand ou le négociant VO cherche pour son propre stock, selon ses critères d'achat ; le mandataire cherche pour un client précis et suit des mandats. Dans les deux cas, les étapes Nouveau, Contacté, Relance, Gagné et Perdu restent valables.",
   },
   {
     q: "Le CRM d'Auto-Prospect est-il inclus dans l'abonnement ?",
@@ -190,7 +227,16 @@ const jsonLd = [
       CRM automobile pour marchand VO : suivre ses achats auprès des particuliers
     </h1>
     <p class="mt-4 text-sm text-text-secondary">
-      Par <span class="font-semibold text-text">L'équipe Auto-Prospect</span>. Publié le 27 septembre 2026.
+      Par <span class="font-semibold text-text">L'équipe Auto-Prospect</span>. Publié le 27 septembre 2026, mis à jour
+      le 6 décembre 2026.
+    </p>
+
+    <p class="mt-8 text-lg leading-relaxed text-text-secondary">
+      Pour suivre ses achats de véhicules d'occasion auprès des particuliers, un marchand VO a besoin d'un
+      <strong class="text-text">CRM d'achat</strong> : un CRM automobile de concession suit des acheteurs qui se
+      manifestent, alors que le prospect d'un marchand est un vendeur qui a publié une annonce et ne le connaît pas.
+      Le pipeline tient en cinq étapes (Nouveau, Contacté, Relance, Gagné, Perdu) et la fiche part de l'annonce, de son
+      prix et des messages envoyés.
     </p>
 
     <div class="mt-8 rounded-2xl border border-border bg-card p-6">
@@ -199,6 +245,10 @@ const jsonLd = [
         <li>
           La plupart des CRM automobiles suivent des <strong class="text-text">acheteurs</strong>. Un marchand VO ou un
           mandataire a d'abord besoin de suivre des <strong class="text-text">vendeurs</strong> : c'est un pipeline d'achat.
+        </li>
+        <li>
+          Un logiciel de gestion de stock VO commence à l'entrée du véhicule en parc. Le CRM d'achat couvre tout ce qui
+          précède : annonce, contact, relance, prix négocié.
         </li>
         <li>
           Cinq étapes suffisent : Nouveau, Contacté, Relance, Gagné, Perdu. Les rendez-vous et l'expertise se notent sur la
@@ -241,6 +291,70 @@ const jsonLd = [
         </p>
       </section>
 
+      <!-- 1 bis. CRM ou logiciel de stock -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          CRM automobile ou logiciel de gestion de stock VO : quelle différence ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Demandez quel outil utiliser pour suivre vos achats de véhicules d'occasion, et on vous proposera souvent un
+          logiciel de gestion de stock VO. C'est un bon outil, mais il répond à une autre question. Il commence quand le
+          véhicule entre dans votre parc : fiche technique, frais de remise en état, photos, publication des annonces de
+          vente, facturation. Tout ce qui se passe avant, l'annonce repérée, le vendeur contacté, la relance, le prix
+          négocié, reste en dehors.
+        </p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-border">
+                <th class="py-3 pr-4 font-medium">Outil</th>
+                <th class="py-3 pr-4 font-medium">Ce qu'il suit</th>
+                <th class="py-3 pr-4 font-medium">Où il commence</th>
+                <th class="py-3 font-medium">Suit l'achat auprès des particuliers ?</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {
+                familles.map((f) => (
+                  <tr>
+                    <td class="py-3 pr-4 font-medium text-text">{f.outil}</td>
+                    <td class="py-3 pr-4">{f.suit}</td>
+                    <td class="py-3 pr-4">{f.commence}</td>
+                    <td class="py-3">{f.achat}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 leading-relaxed">
+          Les trois outils se suivent dans le temps. Le CRM d'achat s'arrête à « Gagné » ; à ce moment, la fiche devient
+          une entrée de stock et le logiciel de gestion prend le relais jusqu'à la revente. Si vous démarrez, l'ordre
+          compte : le stock se gère d'abord très bien à la main, alors que sans suivi des vendeurs, il n'y a pas de stock.
+          Nous détaillons cette confusion fréquente dans notre guide pour
+          <a href="/blog/devenir-marchand-automobile/" {...linkAttrs} class="text-accent hover:underline">devenir marchand automobile</a>.
+        </p>
+      </section>
+
+      <!-- 1 ter. Marchand VO, négociant VO, mandataire -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Marchand VO, négociant VO, mandataire : le même CRM d'achat ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Oui pour le pipeline, non pour l'origine de la recherche. Le marchand ou le négociant VO achète pour son propre
+          parc : ses recherches reflètent ce qu'il sait revendre, et une fiche « Gagné » devient un véhicule en stock. Le
+          mandataire auto cherche pour un client précis : chaque recherche correspond à un mandat, et une fiche « Gagné »
+          est un mandat livré. Les cinq étapes et la fiche vendeur décrites plus bas valent pour les deux.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Ce qui change vraiment le besoin, c'est le volume et l'équipe. Seul, avec quelques contacts par semaine, un
+          tableur suffit. À plusieurs, ou dès que la prospection devient quotidienne, il faut un pipeline partagé où
+          chaque vendeur n'est contacté qu'une fois. Pour le flux d'annonces qui alimente ce pipeline, voyez notre méthode de
+          <a href="/blog/sourcing-auto-vehicules-occasion-particuliers/" {...linkAttrs} class="text-accent hover:underline">sourcing auto auprès des particuliers</a>.
+        </p>
+      </section>
+
       <!-- 2. Étapes du pipeline -->
       <section>
         <h2 class="text-xl font-semibold text-text">
@@ -249,7 +363,7 @@ const jsonLd = [
         <p class="mt-3 leading-relaxed">
           Plus un pipeline a de colonnes, moins on le tient à jour. Cinq étapes couvrent le parcours d'un vendeur
           particulier, de l'annonce repérée à la décision. Ce sont celles du
-          <a href="/fonctionnalites/crm-pipeline-vente/" class="text-accent hover:underline">pipeline Kanban d'Auto-Prospect</a>,
+          <a href="/fonctionnalites/crm-pipeline-vente/" {...linkAttrs} class="text-accent hover:underline">pipeline Kanban d'Auto-Prospect</a>,
           et elles fonctionnent tout aussi bien dans un tableur.
         </p>
         <div class="mt-4 overflow-x-auto">
@@ -336,7 +450,7 @@ const jsonLd = [
           entre juin et septembre 2026, <strong class="text-text">9,9 %</strong> ont connu au moins une baisse de prix pendant
           leur diffusion, et <strong class="text-text">23,9 %</strong> pour les véhicules de 2022 et plus. Sur Leboncoin,
           <strong class="text-text">16,8 %</strong> des annonces ont été remises en ligne au moins une fois
-          (<a href="/blog/statistiques-annonces-voitures-occasion-particuliers-2026/" class="text-accent hover:underline">détail des chiffres</a>).
+          (<a href="/blog/statistiques-annonces-voitures-occasion-particuliers-2026/" {...linkAttrs} class="text-accent hover:underline">détail des chiffres</a>).
         </p>
         <p class="mt-3 leading-relaxed">
           Chacun de ces événements est un signal de relance : le vendeur n'a pas trouvé preneur au prix de départ. Sans
@@ -363,6 +477,7 @@ const jsonLd = [
         <div class="mt-5">
           <a
             href={APP_LOGIN_URL}
+            {...linkAttrs}
             data-cta="blog-crm-automobile"
             class="inline-block rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-bg shadow-lg shadow-accent/25 transition-all hover:bg-accent-hover hover:shadow-accent/40"
           >
@@ -377,8 +492,8 @@ const jsonLd = [
           Tableur, CRM généraliste, logiciel VO ou CRM intégré : lequel choisir ?
         </h2>
         <p class="mt-3 leading-relaxed">
-          Il n'existe pas d'outil unique qui couvre bien l'achat et la vente. Le bon choix dépend de votre volume de
-          prospection et du nombre de personnes qui prospectent.
+          Il n'existe pas d'outil unique qui couvre bien l'achat et la vente. Pour l'achat, le bon choix dépend de votre
+          volume de prospection et du nombre de personnes qui prospectent.
         </p>
         <div class="mt-4 overflow-x-auto">
           <table class="w-full border-collapse text-left text-sm">
@@ -456,7 +571,7 @@ const jsonLd = [
         </ul>
         <p class="mt-4 leading-relaxed">
           Ces indicateurs prolongent l'étape 5 de notre
-          <a href="/blog/prospection-automobile-methode/" class="text-accent hover:underline">méthode de prospection automobile</a> :
+          <a href="/blog/prospection-automobile-methode/" {...linkAttrs} class="text-accent hover:underline">méthode de prospection automobile</a> :
           le suivi n'est pas de l'administratif, c'est ce qui vous dit quelle étape améliorer.
         </p>
       </section>
@@ -486,7 +601,7 @@ const jsonLd = [
           {
             sources.map((s) => (
               <li>
-                <a href={s.url} target={s.url.startsWith("http") ? "_blank" : undefined} rel={s.url.startsWith("http") ? "noopener noreferrer" : undefined} class="text-accent hover:underline">{s.label}</a>
+                <a href={s.url} {...linkAttrs} class="text-accent hover:underline">{s.label}</a>
               </li>
             ))
           }
