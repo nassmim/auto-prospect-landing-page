@@ -295,3 +295,25 @@ cité sans rien changer, l'item se ferme sans article.
   devenir marchand.
 - Remesurer « sourcing auto », « sourcing automobile » et vérifier que « sourcing vo » reste sur le hub,
   quatre semaines après la fusion.
+
+## 2026-12-06 (retouche CRM, agent-2026-47-refresh-001, cycle du jour)
+
+- Livrée sur la branche `geo/blog-2026-12-06` (préfixe imposé par le contrôle du lundi), pas sur
+  une branche `geo/retouche-` : c'est la livraison de la semaine. Aucun nouvel article cette semaine.
+- Requête visée : « crm automobile » (propriétaire : l'article ; 202 impressions, position 17,7 au
+  2026-11-27). Secondaires : « marchand vo », « logiciel marchand vo », « négociant vo ». Prompt IA :
+  « Quel CRM utiliser pour suivre ses achats de véhicules d'occasion ? ».
+- Article : title et H1 inchangés ; meta description réécrite autour de la question ; réponse
+  extractible en tête ; H2 « CRM automobile ou logiciel de gestion de stock VO : quelle différence ? »
+  avec tableau CRM de concession / logiciel de stock / CRM d'achat, sans aucun éditeur nommé ; H2
+  « Marchand VO, négociant VO, mandataire : le même CRM d'achat ? » ; FAQ passée de 6 à 8 questions
+  (la question du prompt en tête) ; liens vers devenir marchand et sourcing auto ; tous les liens du
+  corps en nouvel onglet ; dateModified 2026-12-06 (JSON-LD, articles.ts, llms.txt).
+- Page `/fonctionnalites/crm-pipeline-vente/` : « CRM automobile » retiré du title et du H1, lien
+  vers l'article avec l'ancre « CRM automobile », étapes alignées sur l'app (Nouveau, Contacté,
+  Relance, Gagné, Perdu) au lieu de « en discussion, rendez-vous ».
+- Concession (« crm concession automobile », « concessionnaire crm ») et « vente a marchand » non visés.
+- Remesure : quatre semaines après la fusion (au plus tôt le 2027-01-04 si fusion cette semaine).
+- File après cette livraison : item-010 (complémentarité AlertDeals) seul ouvert. Retouches suivantes
+  à mettre en file au lundi, une à la fois : hub pige (taux de clic), puis article méthode et article
+  WhatsApp (indexation).
