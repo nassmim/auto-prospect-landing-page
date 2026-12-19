@@ -1,0 +1,436 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import CalendlyWidget from "../../components/CalendlyWidget.astro";
+import SubPageCTA from "../../components/SubPageCTA.astro";
+import { APP_LOGIN_URL } from "../../lib/api";
+import "../../styles/global.css";
+
+const title =
+  "AlertDeals et Auto-Prospect : repérer la bonne affaire, puis contacter le vendeur | Auto-Prospect";
+const description =
+  "Une bonne affaire repérée n'est pas un véhicule acheté. Ce que fait AlertDeals (alertes et estimation de marge), ce que fait Auto-Prospect (contact des vendeurs et CRM), et comment les faire travailler ensemble.";
+
+const datePublished = "2026-12-13";
+const dateModified = "2026-12-13";
+
+const siteOrigin = Astro.site?.origin ?? "https://auto-prospect.fr";
+const canonical = `${siteOrigin}/blog/alertdeals-auto-prospect-outils-complementaires/`;
+
+const linkAttrs = { target: "_blank", rel: "noopener noreferrer" };
+
+// La chaîne d'achat auprès des particuliers, étape par étape, et l'outil qui la porte.
+const chaine = [
+  {
+    etape: "Repérer",
+    question: "Quelle annonce vient de sortir sous le prix du marché ?",
+    outil: "AlertDeals (alerte) ou Auto-Prospect (détection quotidienne selon vos recherches)",
+  },
+  {
+    etape: "Évaluer",
+    question: "Combien puis-je gagner, et en combien de temps je revends ?",
+    outil: "AlertDeals (estimation de marge et temps de revente)",
+  },
+  {
+    etape: "Contacter",
+    question: "Comment joindre le vendeur avant les autres professionnels ?",
+    outil: "Auto-Prospect (messagerie Leboncoin, WhatsApp, vocal sur répondeur)",
+  },
+  {
+    etape: "Suivre",
+    question: "Qui a répondu, qui relancer, qui rappelle ?",
+    outil: "Auto-Prospect (CRM intégré, appels entrants identifiés)",
+  },
+  {
+    etape: "Acheter",
+    question: "Le véhicule tient-il ses promesses ?",
+    outil: "Vous : visite, essai, expertise, négociation",
+  },
+];
+
+// Routine combinée : chaque étape est aussi un HowToStep dans le JSON-LD.
+const etapes = [
+  {
+    nom: "Définir les mêmes segments dans les deux outils",
+    texte:
+      "Marques, modèles, années, kilométrage plafond, prix maximal et zones : les critères de vos alertes et ceux de vos recherches de prospection doivent décrire le même parc cible.",
+  },
+  {
+    nom: "Laisser Auto-Prospect contacter le volume",
+    texte:
+      "Les vendeurs des annonces qui correspondent à vos recherches reçoivent un premier message chaque jour, sur le canal disponible. Vous ne choisissez plus qui contacter un par un.",
+  },
+  {
+    nom: "Traiter les alertes comme des priorités",
+    texte:
+      "Quand une alerte signale une annonce nettement sous le marché, vérifiez sa marge estimée, puis ouvrez la fiche du vendeur dans le CRM : s'il a déjà été contacté, relancez ; sinon, appelez si le numéro est affiché.",
+  },
+  {
+    nom: "Préparer la visite avec les deux lectures",
+    texte:
+      "Avant de vous déplacer, croisez la marge estimée et l'historique de l'échange avec le vendeur : prix demandé, baisses éventuelles, questions déjà posées.",
+  },
+  {
+    nom: "Noter l'issue de chaque prospect",
+    texte:
+      "Acheté, perdu, prix trop haut, déjà vendu : l'issue notée dans le CRM vous dit, au bout d'un mois, quels segments et quelles alertes mènent vraiment à un achat.",
+  },
+];
+
+const faq = [
+  {
+    q: "Quelle est la différence entre AlertDeals et Auto-Prospect ?",
+    a: "AlertDeals vous alerte quand une annonce sort sous le prix du marché et estime la marge et le temps de revente ; c'est vous qui contactez ensuite le vendeur. Auto-Prospect contacte automatiquement les vendeurs des annonces qui correspondent à vos recherches, par messagerie Leboncoin, WhatsApp ou message vocal, et suit chaque prospect dans un CRM intégré.",
+  },
+  {
+    q: "Faut-il les deux outils pour acheter des véhicules aux particuliers ?",
+    a: "Non. Un acheteur sélectif, qui vise quelques véhicules par mois et préfère appeler lui-même, peut se contenter d'alertes. Un marchand qui veut un flux régulier de vendeurs sans écrire chaque message a besoin du contact automatique et du suivi. Les deux ensemble couvrent la chaîne entière, de l'alerte à l'achat.",
+  },
+  {
+    q: "Auto-Prospect analyse-t-il aussi le prix des annonces ?",
+    a: "Oui. Chaque annonce détectée est comparée au prix du marché et Auto-Prospect signale les pépites, ces annonces qui ressortent du lot. L'estimation détaillée de la marge en euros et du temps de revente relève en revanche d'AlertDeals.",
+  },
+  {
+    q: "Sur quelles plateformes fonctionnent AlertDeals et Auto-Prospect ?",
+    a: "Les deux outils couvrent les mêmes trois plateformes d'annonces : Leboncoin, AutoScout24 et La Centrale. Une annonce repérée par une alerte peut donc être retrouvée et suivie dans le CRM d'Auto-Prospect.",
+  },
+  {
+    q: "Comment trouver des véhicules d'occasion sous-cotés à revendre ?",
+    a: "Comparez le prix de chaque annonce à celui des véhicules équivalents : même modèle, année, kilométrage proche, même région. Dans les données internes Auto-Prospect (35 122 annonces, juin à septembre 2026), 30,3 % des annonces estimées sont sous le marché. Le plus dur n'est pas de les trouver, c'est de joindre le vendeur avant les autres.",
+  },
+];
+
+const sources = [
+  {
+    label: "AlertDeals, page d'accueil et fonctionnalités (consultée le 13 décembre 2026)",
+    url: "https://alertdeals.fr",
+  },
+  {
+    label: "Auto-Prospect, 16 statistiques sur les annonces de particuliers en 2026 (35 122 annonces, juin à septembre 2026)",
+    url: "/blog/statistiques-annonces-voitures-occasion-particuliers-2026/",
+  },
+];
+
+const jsonLd = [
+  {
+    "@type": "BlogPosting",
+    "headline": "AlertDeals et Auto-Prospect : repérer la bonne affaire, puis contacter le vendeur avant les autres",
+    "description": description,
+    "url": canonical,
+    "mainEntityOfPage": canonical,
+    "datePublished": datePublished,
+    "dateModified": dateModified,
+    "inLanguage": "fr-FR",
+    "author": { "@type": "Organization", "name": "L'équipe Auto-Prospect", "url": siteOrigin },
+    "publisher": { "@type": "Organization", "name": "Auto-Prospect", "url": siteOrigin, "logo": `${siteOrigin}/logo.svg` },
+  },
+  {
+    "@type": "HowTo",
+    "name": "Comment combiner des alertes bonnes affaires et le contact automatique des vendeurs",
+    "step": etapes.map((e, i) => ({
+      "@type": "HowToStep",
+      "position": i + 1,
+      "name": e.nom,
+      "text": e.texte,
+    })),
+  },
+  {
+    "@type": "FAQPage",
+    "mainEntity": faq.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": `${siteOrigin}/` },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${siteOrigin}/blog/` },
+      { "@type": "ListItem", "position": 3, "name": "AlertDeals et Auto-Prospect", "item": canonical },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+  <Navbar />
+  <main class="mx-auto max-w-3xl px-4 pt-32 pb-20 sm:px-6 lg:px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest text-accent">
+      <a href="/blog/" class="text-text-secondary transition-colors hover:text-text">Blog</a>
+      <span class="text-text-secondary"> / </span>Outils
+    </p>
+    <h1 class="mt-3 text-3xl font-bold sm:text-4xl">
+      AlertDeals et Auto-Prospect : repérer la bonne affaire, puis contacter le vendeur avant les autres
+    </h1>
+    <p class="mt-4 text-sm text-text-secondary">
+      Par <span class="font-semibold text-text">L'équipe Auto-Prospect</span>. Publié le 13 décembre 2026.
+    </p>
+
+    <div class="mt-8 rounded-2xl border border-border bg-card p-6">
+      <p class="text-sm font-semibold">En bref</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-text-secondary">
+        <li>
+          Acheter un véhicule à un particulier se joue en cinq étapes : <strong class="text-text">repérer, évaluer,
+          contacter, suivre, acheter</strong>. Une alerte bonne affaire couvre les deux premières, pas les suivantes.
+        </li>
+        <li>
+          <strong class="text-text">AlertDeals</strong> vous alerte quand une annonce sort sous le prix du marché et
+          estime la marge et le temps de revente. Vous contactez ensuite le vendeur vous-même.
+        </li>
+        <li>
+          <strong class="text-text">Auto-Prospect</strong> contacte automatiquement les vendeurs des annonces qui
+          correspondent à vos recherches, par messagerie Leboncoin, WhatsApp ou message vocal, et suit chaque prospect
+          dans un CRM.
+        </li>
+        <li>
+          Les deux couvrent Leboncoin, AutoScout24 et La Centrale. Ensemble, ils couvrent la chaîne entière ; seuls, ils
+          répondent à deux façons d'acheter différentes.
+        </li>
+      </ul>
+    </div>
+
+    <div class="mt-10 space-y-12 text-text-secondary">
+      <!-- 1. La chaîne d'achat -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Pourquoi une bonne affaire repérée n'est-elle pas un véhicule acheté ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Les bonnes affaires ne manquent pas. Dans les données internes Auto-Prospect (35 122 annonces de particuliers,
+          1er juin au 25 septembre 2026), 30,3 % des annonces dont le prix a pu être estimé sont sous le prix du marché.
+          Le problème est ailleurs : la même annonce est vue par tous les professionnels qui surveillent le même segment,
+          et le vendeur répond en général au premier acheteur crédible qui le contacte.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Entre l'annonce et le véhicule dans votre parc, il y a cinq étapes. Chacune pose une question différente, et
+          aucun outil ne les couvre toutes à lui seul.
+        </p>
+        <div class="mt-5 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-border">
+                <th class="py-3 pr-4 font-medium">Étape</th>
+                <th class="py-3 pr-4 font-medium">La question</th>
+                <th class="py-3 font-medium">Qui s'en charge</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {
+                chaine.map((c) => (
+                  <tr>
+                    <td class="py-3 pr-4 font-medium text-text">{c.etape}</td>
+                    <td class="py-3 pr-4">{c.question}</td>
+                    <td class="py-3">{c.outil}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 leading-relaxed">
+          Le contact est l'étape où se perdent le plus d'affaires. Sur Leboncoin, 47,9 % des annonces de particuliers
+          affichent un numéro de téléphone (données internes Auto-Prospect, 32 436 annonces Leboncoin, juin à septembre
+          2026). Pour plus de la moitié, il faut donc passer par la messagerie de la plateforme, et un acheteur qui
+          n'appelle que les numéros affichés laisse de côté la majorité des vendeurs.
+        </p>
+      </section>
+
+      <!-- 2. AlertDeals -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Repérer et évaluer : ce que fait AlertDeals
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          <a href="https://alertdeals.fr" {...linkAttrs} class="text-accent hover:underline">AlertDeals</a> est un outil
+          d'alertes réservé aux professionnels de l'achat-revente. Il surveille Leboncoin, AutoScout24 et La Centrale
+          et vous prévient, par email, WhatsApp ou notification sur votre téléphone, quand une annonce sort sous le prix
+          du marché.
+        </p>
+        <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
+          <li>
+            <strong class="text-text">Un prix de marché fondé sur des ventes réelles</strong> de véhicules comparables,
+            avec les annonces similaires qui servent de base à l'analyse.
+          </li>
+          <li>
+            <strong class="text-text">Un positionnement de chaque annonce</strong> : bon prix, prix correct ou trop cher.
+          </li>
+          <li>
+            <strong class="text-text">Une estimation de la marge</strong>, en euros et en pourcentage, et du
+            <strong class="text-text">temps de revente</strong> du véhicule.
+          </li>
+        </ul>
+        <p class="mt-4 leading-relaxed">
+          AlertDeals répond donc à la question « cette voiture vaut-elle le coup ? ». Il ne contacte pas le vendeur :
+          une fois l'alerte reçue, c'est à vous d'écrire ou d'appeler. C'est un bon choix pour un acheteur sélectif, qui
+          vise quelques véhicules par mois sur des segments précis et préfère mener chaque échange lui-même.
+        </p>
+      </section>
+
+      <!-- 3. Auto-Prospect -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Contacter et suivre : ce que fait Auto-Prospect
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Auto-Prospect prend le relais là où l'alerte s'arrête. Il détecte chaque jour les annonces de particuliers qui
+          correspondent à vos recherches sur les mêmes trois plateformes, et il contacte les vendeurs à votre place.
+        </p>
+        <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
+          <li>
+            <strong class="text-text">Contact multicanal</strong> : messagerie Leboncoin pour les annonces sans numéro,
+            WhatsApp ou message vocal sur répondeur quand un numéro est affiché. Le détail est dans notre page
+            <a href="/fonctionnalites/contact-multicanal/" {...linkAttrs} class="text-accent hover:underline">contact multicanal des vendeurs</a>.
+          </li>
+          <li>
+            <strong class="text-text">CRM intégré</strong> : chaque vendeur contacté devient un prospect dans un pipeline
+            Kanban, avec ses relances et son issue. Voir notre
+            <a href="/blog/crm-automobile-marchand-vo/" {...linkAttrs} class="text-accent hover:underline">guide du CRM automobile pour marchand VO</a>.
+          </li>
+          <li>
+            <strong class="text-text">Appels entrants identifiés</strong> : quand un vendeur vous rappelle, vous entendez
+            l'annonce concernée avant de décrocher. Le sujet est développé dans
+            <a href="/blog/rappel-vendeur-particulier-identifier-annonce/" {...linkAttrs} class="text-accent hover:underline">un vendeur vous rappelle : identifier l'annonce avant de décrocher</a>.
+          </li>
+          <li>
+            <strong class="text-text">Prospects exclusifs</strong> : un vendeur contacté pour vous n'est démarché pour
+            aucun autre client d'Auto-Prospect.
+          </li>
+        </ul>
+        <p class="mt-4 leading-relaxed">
+          Auto-Prospect compare aussi chaque annonce au prix du marché et signale les pépites, ces annonces qui
+          ressortent du lot (voir
+          <a href="/fonctionnalites/analyse-prix-marche/" {...linkAttrs} class="text-accent hover:underline">l'analyse prix vs marché</a>).
+          Il ne remplace pas pour autant l'estimation détaillée de la marge et du temps de revente : ce n'est pas son
+          rôle. Sa question à lui est « comment joindre ce vendeur, et ne pas l'oublier ensuite ? ».
+        </p>
+      </section>
+
+      <!-- CTA intermédiaire contextualisé -->
+      <aside class="rounded-2xl border border-accent/30 bg-gradient-to-b from-accent/10 to-transparent p-6 sm:p-8">
+        <p class="text-lg font-bold text-text">Vos alertes repèrent l'affaire, Auto-Prospect joint le vendeur</p>
+        <p class="mt-2 leading-relaxed">
+          Auto-Prospect contacte chaque jour les vendeurs particuliers de Leboncoin, AutoScout24 et La Centrale qui
+          correspondent à vos recherches, par messagerie Leboncoin, WhatsApp ou message vocal, et suit chaque prospect
+          dans un CRM intégré. Quand un vendeur rappelle, vous savez de quelle annonce il s'agit avant de décrocher.
+        </p>
+        <div class="mt-5">
+          <a
+            href={APP_LOGIN_URL}
+            {...linkAttrs}
+            data-cta="blog-alertdeals-auto-prospect"
+            class="inline-block rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-bg shadow-lg shadow-accent/25 transition-all hover:bg-accent-hover hover:shadow-accent/40"
+          >
+            Essayer gratuitement pendant 5 jours
+          </a>
+        </div>
+      </aside>
+
+      <!-- 4. Lequel choisir -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          AlertDeals, Auto-Prospect ou les deux : lequel choisir selon votre façon d'acheter ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          Les deux outils ne se concurrencent pas : ils répondent à deux façons d'acheter. La bonne question n'est pas
+          « lequel est le meilleur », mais « où perdez-vous vos affaires aujourd'hui ? ».
+        </p>
+        <h3 class="mt-6 font-semibold text-text">Vous achetez peu, et vous perdez du temps à trier les annonces</h3>
+        <p class="mt-2 leading-relaxed">
+          Quelques véhicules par mois, un segment que vous connaissez par cœur, le goût de négocier vous-même au
+          téléphone : des alertes avec une estimation de marge suffisent. Le temps gagné vient du tri, pas du contact.
+        </p>
+        <h3 class="mt-6 font-semibold text-text">Vous voulez du volume, et vous perdez des vendeurs faute de les contacter</h3>
+        <p class="mt-2 leading-relaxed">
+          Un parc à remplir chaque semaine, plusieurs zones, des journées prises par les livraisons et les expertises :
+          votre goulot est le contact et la relance. C'est le terrain d'Auto-Prospect. Notre article sur le
+          <a href="/blog/sourcing-auto-vehicules-occasion-particuliers/" {...linkAttrs} class="text-accent hover:underline">sourcing auto et le flux régulier auprès des particuliers</a>
+          explique comment calculer le nombre de vendeurs à contacter chaque semaine.
+        </p>
+        <h3 class="mt-6 font-semibold text-text">Vous voulez les deux : sélectionner et contacter</h3>
+        <p class="mt-2 leading-relaxed">
+          Un marchand installé, un négociant VO ou un mandataire qui gère plusieurs mandats perd des affaires aux deux
+          bouts : des annonces vues trop tard, et des vendeurs contactés sans suite. Les deux outils ensemble couvrent la
+          chaîne, à condition de les faire travailler sur les mêmes segments.
+        </p>
+      </section>
+
+      <!-- 5. Routine combinée -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">
+          Comment faire travailler les alertes et le contact automatique ensemble ?
+        </h2>
+        <p class="mt-3 leading-relaxed">
+          L'erreur la plus courante est de laisser les deux outils vivre chacun de leur côté : des alertes sur un parc
+          cible, des recherches de prospection sur un autre. Cinq étapes pour éviter le doublon.
+        </p>
+        <ol class="mt-5 space-y-3">
+          {
+            etapes.map((e, i) => (
+              <li class="rounded-xl border border-border bg-card p-5">
+                <p class="font-semibold text-text">{i + 1}. {e.nom}</p>
+                <p class="mt-2 text-sm leading-relaxed">{e.texte}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-5 leading-relaxed">
+          Le premier message reste le même, qu'il parte d'une alerte ou d'une recherche : qui vous êtes, ce que vous avez
+          lu dans l'annonce, ce que vous proposez, sans prix. La méthode complète est dans notre guide de la
+          <a href="/blog/prospection-automobile-methode/" {...linkAttrs} class="text-accent hover:underline">prospection automobile auprès des vendeurs particuliers</a>.
+          Pour le cadre légal du contact depuis le 11 août 2026, voir notre article sur
+          <a href="/blog/loi-11-aout-2026-demarchage-prospection-vendeurs-particuliers/" {...linkAttrs} class="text-accent hover:underline">la loi sur le démarchage et les vendeurs particuliers</a>.
+        </p>
+        <p class="mt-3 leading-relaxed">
+          Pour voir comment Auto-Prospect organise ce flux pour un parc VO, consultez notre
+          <a href="/solutions/marchand-vehicules-occasion/" {...linkAttrs} class="text-accent hover:underline">solution pour marchands de véhicules d'occasion</a>.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">Questions fréquentes sur AlertDeals et Auto-Prospect</h2>
+        <div class="mt-4">
+          {
+            faq.map((f) => (
+              <details class="group border-b border-border py-2">
+                <summary class="flex cursor-pointer items-center justify-between py-3 text-sm font-medium text-text sm:text-base [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span class="ml-4 text-text-secondary transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <p class="pb-4 text-sm leading-relaxed">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Sources -->
+      <section>
+        <h2 class="text-xl font-semibold text-text">Sources</h2>
+        <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+          {
+            sources.map((s) => (
+              <li>
+                <a href={s.url} {...linkAttrs} class="text-accent hover:underline">{s.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-3 text-xs">
+          Les chiffres « données internes Auto-Prospect » portent sur 35 122 annonces de particuliers relevées sur
+          Leboncoin, AutoScout24 et La Centrale entre le 1er juin et le 25 septembre 2026. Les fonctionnalités d'AlertDeals
+          sont décrites d'après son site public, consulté le 13 décembre 2026.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <SubPageCTA
+    title="De l'annonce repérée au vendeur qui vous rappelle"
+    subtitle="Détection automatique, contact des vendeurs et CRM intégré, dès 69 € HT/mois. Essai gratuit 5 jours."
+  />
+  <Footer />
+  <CalendlyWidget />
+</Layout>

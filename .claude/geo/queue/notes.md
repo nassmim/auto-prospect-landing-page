@@ -317,3 +317,18 @@ cité sans rien changer, l'item se ferme sans article.
 - File après cette livraison : item-010 (complémentarité AlertDeals) seul ouvert. Retouches suivantes
   à mettre en file au lundi, une à la fois : hub pige (taux de clic), puis article méthode et article
   WhatsApp (indexation).
+
+## 2026-12-13 (item-010 produit, cycle du jour)
+
+- `seo/prochain.json` servait encore la retouche CRM (agent-2026-47-refresh-001). Même choix que le
+  2026-11-29 : le cycle du jour livre un nouvel article sur `geo/blog-2026-12-13`, la retouche reste en
+  tête de file pour une session dédiée. Sa remesure du 2026-12-14 est à décaler d'autant.
+- Article `/blog/alertdeals-auto-prospect-outils-complementaires/`, catégorie « Outils ». Chaîne d'achat
+  en cinq étapes, rôle de chaque outil, trois profils d'acheteur, routine combinée (HowTo).
+- Fonctionnalités AlertDeals reprises de alertdeals.fr (lu le 2026-12-13), sans prix (aucun affiché) et
+  sans « temps réel ». Ni « produit frère » ni « même équipe » dans l'article (non confirmé au profil).
+- Partage AlertDeals respecté : marge et temps de revente cités comme fonctionnalités d'AlertDeals,
+  jamais traités.
+- Lien entrant posé : carte sur le hub marchand VO. Lien retour à poser côté site AlertDeals.
+- Après cet item, la file ne contient plus que la retouche CRM : le prochain cycle du lundi (2026-12-14)
+  doit remplir la file, ou relancer keyword-pipeline.
