@@ -6,9 +6,9 @@ import CalendlyWidget from "../../components/CalendlyWidget.astro";
 import SubPageCTA from "../../components/SubPageCTA.astro";
 import "../../styles/global.css";
 
-const title = "Logiciel de pige automobile : détection + contact automatique — Auto-Prospect";
+const title = "Pige auto : annonces détectées, vendeurs contactés | Auto-Prospect";
 const description =
-  "Quel outil de pige automobile choisir ? Auto-Prospect va plus loin que la pige classique : détection automatique des annonces, contact automatique des vendeurs et prospects exclusifs, dès 69 € HT/mois.";
+  "Un logiciel de pige auto repère les annonces de particuliers. Auto-Prospect contacte aussi les vendeurs pour vous. Dès 69 € HT/mois, essai gratuit 5 jours.";
 
 const faq = [
   {
@@ -34,6 +34,15 @@ const faq = [
 ];
 
 const jsonLd = [
+  {
+    "@type": "WebPage",
+    "@id": "https://auto-prospect.fr/solutions/pige-automobile/",
+    url: "https://auto-prospect.fr/solutions/pige-automobile/",
+    name: title,
+    description,
+    inLanguage: "fr-FR",
+    dateModified: "2026-12-20",
+  },
   {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -71,7 +80,13 @@ const jsonLd = [
         <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
           La <span class="bg-gradient-to-r from-accent to-amber-400 bg-clip-text text-transparent">pige automobile</span>, version automatisée
         </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-text-secondary">
+        <p class="mx-auto mt-6 max-w-2xl text-lg font-medium">
+          La pige auto consiste à repérer chaque jour les annonces de voitures publiées par des
+          particuliers sur Leboncoin, AutoScout24 et La Centrale, puis à contacter leurs vendeurs avant
+          les autres professionnels. Un logiciel de pige auto classique s'occupe de la première partie ;
+          Auto-Prospect fait aussi la seconde, en contactant les vendeurs à votre place.
+        </p>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">
           Auto-Prospect est un outil de pige automobile nouvelle génération : il détecte les annonces de
           particuliers, mais surtout il contacte les vendeurs à votre place et vous garantit des
           prospects exclusifs. Là où la pige classique s'arrête à la liste d'annonces, Auto-Prospect livre des
@@ -92,6 +107,10 @@ const jsonLd = [
         <p class="mt-4 leading-relaxed text-text-secondary">
           Résultat : la pige classique vous fait gagner du temps de recherche, mais le goulot d'étranglement —
           le contact — reste entier, et la concurrence entre abonnés détruit le taux de réponse.
+        </p>
+        <p class="mt-4 leading-relaxed text-text-secondary">
+          Pour voir chaque étape en détail et décider ce que vous gardez à la main, lisez comment
+          <a href="/blog/pige-manuelle-ou-automatisee/" class="text-accent hover:underline">faire sa pige manuelle ou automatisée</a>.
         </p>
       </div>
     </section>
