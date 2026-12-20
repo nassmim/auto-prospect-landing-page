@@ -332,3 +332,25 @@ cité sans rien changer, l'item se ferme sans article.
 - Lien entrant posé : carte sur le hub marchand VO. Lien retour à poser côté site AlertDeals.
 - Après cet item, la file ne contient plus que la retouche CRM : le prochain cycle du lundi (2026-12-14)
   doit remplir la file, ou relancer keyword-pipeline.
+
+## 2026-12-20 (retouche hub pige, agent-2026-50-refresh-001, cycle du jour)
+
+- Livrée sur la branche `geo/blog-2026-12-20` (préfixe imposé par le contrôle du lundi), comme la
+  retouche CRM du 2026-12-06 : c'est la livraison de la semaine, aucun nouvel article. La file ne
+  contenait plus que des retouches.
+- Requête visée : « pige auto » (taux de clic sous 1 % en position 3,9 au 2026-12-04). Secondaires :
+  « pige automobile », « pigeauto ». Propriétaire : le hub, pas de conflit (audit du 2026-12-07).
+- Title : « Pige auto : annonces détectées, vendeurs contactés | Auto-Prospect » (tiret cadratin de
+  l'ancien title retiré). Meta : définition de l'outil, ce qu'Auto-Prospect fait de plus, 69 € HT/mois
+  et essai gratuit 5 jours (chiffres déjà publiés sur la page), environ 155 caractères.
+- Réponse extractible de deux phrases ajoutée sous le H1, avant le paragraphe existant ; H1, tableau,
+  FAQ et corps inchangés (le prompt « meilleur logiciel de pige automobile » cite la page depuis le
+  2026-12-07).
+- Lien en texte vers `/blog/pige-manuelle-ou-automatisee/` avec l'ancre « faire sa pige manuelle ou
+  automatisée », en plus de la carte existante. Liens du hub laissés dans le même onglet : c'est une
+  page produit, pas un article de blog, et toutes ses autres ancres suivent ce style.
+- JSON-LD : nœud WebPage ajouté avec `dateModified` 2026-12-20 (la page n'en avait pas).
+- Remesure le 2027-01-04 si fusion cette semaine (sinon quatre semaines après la fusion) : taux de
+  clic sur « pige auto », « pige automobile », « pigeauto » ; vérifier que la citation IA tient.
+- File après cette livraison : agent-2026-51-refresh-001 (article Leboncoin) seul ouvert. Le cycle du
+  lundi 2026-12-21 doit ajouter de nouveaux articles, ou relancer keyword-pipeline.
