@@ -5,6 +5,8 @@ export type TPlan = {
   channel: "sms" | "voicemail" | "whatsapp_voice" | null;
   stripePriceId: string;
   priceEur: number;
+  // Paliers dégressifs (formule Pro, prix par agence) ; absent ou null pour un prix fixe
+  pricingTiers?: { upTo: number | null; unitAmount: number }[] | null;
   quotaPerMonth: number | null;
   overageUnitPrice: number | null;
   description: string | null;

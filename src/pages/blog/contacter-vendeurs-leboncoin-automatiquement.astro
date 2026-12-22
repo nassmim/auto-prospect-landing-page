@@ -27,7 +27,7 @@ const etapes = [
   {
     nom: "Choisir les canaux et rédiger le modèle de message",
     texte:
-      "Messagerie Leboncoin, WhatsApp, message vocal sur répondeur, ou plusieurs à la fois. Vous rédigez le modèle une fois pour chaque canal ; il sert ensuite pour chaque annonce de la recherche.",
+      "Messagerie Leboncoin, WhatsApp, ou les deux à la fois. Vous rédigez le modèle une fois pour chaque canal ; il sert ensuite pour chaque annonce de la recherche.",
   },
   {
     nom: "Laisser chaque nouvelle annonce déclencher l'envoi",
@@ -69,7 +69,7 @@ const faq = [
     q: "Comment contacter automatiquement les vendeurs de voitures sur Leboncoin ?",
     a:
       "Avec un logiciel de prospection automobile qui détecte les nouvelles annonces de particuliers selon vos critères et envoie à votre place un premier message au vendeur. Auto-Prospect le fait sur Leboncoin, AutoScout24 et La Centrale : chaque annonce détectée qui correspond à une de vos recherches déclenche un message dans la " +
-      "messagerie Leboncoin du vendeur, un WhatsApp ou un message vocal sur répondeur, selon les canaux que vous avez choisis. Leboncoin seul permet d'être alerté d'une nouvelle annonce, pas d'envoyer le message automatiquement.",
+      "messagerie Leboncoin du vendeur ou un WhatsApp, selon les canaux que vous avez choisis. Leboncoin seul permet d'être alerté d'une nouvelle annonce, pas d'envoyer le message automatiquement.",
   },
   {
     q: "Comment contacter un vendeur Leboncoin qui n'affiche pas son numéro de téléphone ?",
@@ -80,7 +80,7 @@ const faq = [
   {
     q: "Comment contacter un vendeur sur La Centrale ou sur AutoScout24 ?",
     a:
-      "Par le formulaire de contact de l'annonce, ou par le numéro de téléphone quand le vendeur l'affiche. Avec Auto-Prospect, les annonces de particuliers de La Centrale et d'AutoScout24 sont détectées comme celles de Leboncoin ; le contact passe alors par WhatsApp ou par un message vocal sur répondeur, sur le numéro indiqué dans l'annonce. " +
+      "Par le formulaire de contact de l'annonce, ou par le numéro de téléphone quand le vendeur l'affiche. Avec Auto-Prospect, les annonces de particuliers de La Centrale et d'AutoScout24 sont détectées comme celles de Leboncoin ; le contact passe alors par WhatsApp, sur le numéro indiqué dans l'annonce. " +
       "La messagerie Leboncoin, elle, ne sert que pour les annonces Leboncoin.",
   },
   {
@@ -95,7 +95,7 @@ const faq = [
   },
   {
     q: "Combien coûte l'envoi automatique de messages aux vendeurs Leboncoin ?",
-    a: "Chez Auto-Prospect, la détection des annonces, la messagerie Leboncoin et WhatsApp sont inclus dans le plan unique à 69 € HT par mois en facturation annuelle, ou 89 € HT sans engagement. Les messages vocaux sont facturés 0,19 € HT l'unité, avec des packs de 100 à 20 € HT et de 500 à 80 € HT. L'essai est gratuit pendant 5 jours.",
+    a: "Chez Auto-Prospect, vous ne payez que l'usage que vous choisissez : un message Leboncoin consomme 3 crédits, un message WhatsApp 4 crédits, et la formule Libre démarre à 4,50 € HT par mois. La formule Pro, à 99 € HT par mois, inclut 12 600 crédits par mois. L'essai est gratuit pendant 5 jours.",
   },
 ];
 
@@ -178,8 +178,7 @@ const jsonLd = [
         automobile qui détecte les nouvelles annonces de particuliers selon vos critères et envoie le premier message
         à votre place. <strong class="text-text">Auto-Prospect</strong> le fait : chaque annonce détectée qui correspond
         à une de vos recherches déclenche un message dans la <strong class="text-text">messagerie Leboncoin</strong> du
-        vendeur, un <strong class="text-text">WhatsApp</strong> ou un <strong class="text-text">message vocal sur
-        répondeur</strong>, et le vendeur qui répond arrive dans votre CRM. Leboncoin seul vous alerte d'une nouvelle
+        vendeur ou un <strong class="text-text">WhatsApp</strong>, et le vendeur qui répond arrive dans votre CRM. Leboncoin seul vous alerte d'une nouvelle
         annonce ; il n'envoie pas le message pour vous.
       </p>
       <ul class="mt-4 list-disc space-y-1 pl-5 text-sm leading-relaxed text-text-secondary">
@@ -192,7 +191,7 @@ const jsonLd = [
           automatise l'envoi et le suivi sans mettre votre compte en jeu.
         </li>
         <li>
-          Sur La Centrale et AutoScout24, le même principe s'applique, par WhatsApp ou vocal quand l'annonce affiche
+          Sur La Centrale et AutoScout24, le même principe s'applique, par WhatsApp quand l'annonce affiche
           un numéro.
         </li>
       </ul>
@@ -308,8 +307,8 @@ const jsonLd = [
         </ol>
         <p class="mt-5 leading-relaxed">
           Le choix du canal se fait annonce par annonce selon ce que le vendeur a publié. La messagerie Leboncoin
-          joint tous les vendeurs Leboncoin, numéro affiché ou non. WhatsApp et le message vocal sur répondeur
-          demandent un numéro, et se distinguent davantage d'une boîte de réception déjà pleine. Le détail des trois
+          joint tous les vendeurs Leboncoin, numéro affiché ou non. WhatsApp
+          demande un numéro, et se distingue davantage d'une boîte de réception déjà pleine. Le détail des deux
           canaux est sur la page
           <a href="/fonctionnalites/contact-multicanal/" class="text-accent hover:underline">contact multicanal des vendeurs</a>,
           et leur comparaison, avec ce que la loi autorise pour chacun, dans notre article
@@ -329,8 +328,8 @@ const jsonLd = [
         <p class="text-lg font-bold text-text">Chaque vendeur Leboncoin contacté, sans écrire un message de plus</p>
         <p class="mt-2 leading-relaxed">
           Auto-Prospect détecte les annonces de particuliers sur Leboncoin, AutoScout24 et La Centrale, contacte les
-          vendeurs par messagerie Leboncoin, WhatsApp ou message vocal, et range chaque réponse dans votre CRM.
-          Messagerie Leboncoin et WhatsApp inclus dans l'abonnement.
+          vendeurs par messagerie Leboncoin ou WhatsApp, et range chaque réponse dans votre CRM.
+          À partir de 4,50 € HT par mois.
         </p>
         <div class="mt-5">
           <a
@@ -385,8 +384,8 @@ const jsonLd = [
         </p>
         <p class="mt-3 leading-relaxed">
           Avec Auto-Prospect, une même recherche couvre les trois marketplaces : les annonces de particuliers de La
-          Centrale et d'AutoScout24 sont détectées comme celles de Leboncoin, et le vendeur est contacté par WhatsApp
-          ou par message vocal sur répondeur, sur le numéro indiqué dans l'annonce. La messagerie Leboncoin, elle, ne
+          Centrale et d'AutoScout24 sont détectées comme celles de Leboncoin, et le vendeur est contacté par WhatsApp,
+          sur le numéro indiqué dans l'annonce. La messagerie Leboncoin, elle, ne
           sert que pour les annonces Leboncoin. Tout arrive au même endroit : un seul
           <a href="/fonctionnalites/crm-pipeline-vente/" class="text-accent hover:underline">pipeline de vente</a>,
           quelle que soit la plateforme d'origine.
@@ -455,7 +454,7 @@ const jsonLd = [
 
   <SubPageCTA
     title="Contactez chaque vendeur sans y passer vos journées"
-    subtitle="Détection automatique, contact par messagerie Leboncoin, WhatsApp ou vocal, CRM intégré, dès 69 € HT/mois. Essai gratuit 5 jours."
+    subtitle="Détection automatique, contact par messagerie Leboncoin ou WhatsApp, CRM intégré, dès 4,50 € HT/mois. Essai gratuit 5 jours."
   />
   <Footer />
   <CalendlyWidget />

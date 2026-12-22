@@ -11,7 +11,7 @@
 | `/tarifs` | produit | — | fr | 2025 | 2026-09 | navbar, footer, CTA | app | validé |
 | `/fonctionnalites/recherche-annonces-automatisee` | produit (hub) | prospection / sourcing | fr | 2026 | 2026-09 | footer, home | tarifs | validé |
 | `/fonctionnalites/contact-multicanal` | produit (hub) | contact automatique vendeurs | fr | 2026-09 | 2026-09 | footer | tarifs | validé |
-| `/fonctionnalites/contact-vocal-automatique` | produit | contact automatique vendeurs | fr | 2026 | 2026-10-12 (section et FAQ « quand le vendeur rappelle ») | footer | tarifs, appels-entrants | validé |
+| ~~`/fonctionnalites/contact-vocal-automatique`~~ (supprimée le 2026-12-22, redirigée vers `/fonctionnalites/contact-multicanal`) | produit | contact automatique vendeurs | fr | 2026 | 2026-10-12 (section et FAQ « quand le vendeur rappelle ») | footer | tarifs, appels-entrants | validé |
 | `/fonctionnalites/appels-entrants-identifies` | produit (hub) | rappel des vendeurs : appels entrants identifiés | fr | 2026-10-12 (branche feat/incoming-calls) | 2026-10-12 | home (section, carte, FAQ), footer, contact-vocal, contact-multicanal, crm, comparatif, solutions/pige, article rappel | contact-vocal, crm, comparatif | brief `seo/briefs/2026-10-12-appels-entrants-identifies.md` (branche app non fusionnée, prix du numéro à trancher) |
 | `/fonctionnalites/crm-pipeline-vente` | produit (hub) | CRM automobile | fr | 2026 | 2026-09 | footer | tarifs | validé |
 | `/fonctionnalites/analyse-prix-marche` | produit | analyse prix (lien vers AlertDeals possible) | fr | 2026 | 2026-09 | footer | tarifs | validé |

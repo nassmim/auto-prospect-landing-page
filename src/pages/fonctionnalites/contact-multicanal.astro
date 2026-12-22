@@ -6,22 +6,22 @@ import CalendlyWidget from "../../components/CalendlyWidget.astro";
 import SubPageCTA from "../../components/SubPageCTA.astro";
 import "../../styles/global.css";
 
-const title = "Messagerie Leboncoin, WhatsApp, vocal : contact multicanal — Auto-Prospect";
+const title = "Messagerie Leboncoin et WhatsApp : contact multicanal — Auto-Prospect";
 const description =
-  "Contactez automatiquement les vendeurs auto sur le canal qu'ils préfèrent : messagerie Leboncoin, WhatsApp ou message vocal sur répondeur. Le seul outil de pige à couvrir les trois canaux. Messagerie Leboncoin et WhatsApp inclus, 0,19 € HT par vocal.";
+  "Contactez automatiquement les vendeurs auto sur le canal qu'ils préfèrent : messagerie Leboncoin ou WhatsApp. Messages personnalisés, vendeurs exclusifs. À partir de 4,50 € HT/mois.";
 
 const faq = [
   {
     q: "Quels canaux Auto-Prospect propose-t-il pour contacter les vendeurs ?",
-    a: "Trois canaux, utilisables ensemble ou séparément : la messagerie intégrée de Leboncoin, WhatsApp, et le message vocal déposé directement sur le répondeur du vendeur. À ce jour, aucun autre outil de pige ne propose ces trois canaux à la fois.",
+    a: "Deux canaux, utilisables ensemble ou séparément : la messagerie intégrée de Leboncoin et WhatsApp. La messagerie Leboncoin joint tous les vendeurs Leboncoin, numéro affiché ou non ; WhatsApp joint les vendeurs dont l'annonce affiche un numéro.",
   },
   {
     q: "Comment fonctionne l'envoi sur la messagerie Leboncoin ?",
-    a: "Votre message personnalisé est envoyé directement dans la messagerie Leboncoin du vendeur, celle qu'il consulte déjà pour répondre aux acheteurs. Il est inclus dans votre abonnement, sans surcoût, en automatique comme en manuel.",
+    a: "Votre message personnalisé est envoyé directement dans la messagerie Leboncoin du vendeur, celle qu'il consulte déjà pour répondre aux acheteurs. Chaque message consomme 3 crédits.",
   },
   {
     q: "Les messages sont-ils facturés à l'unité ?",
-    a: "Les messages WhatsApp et les messages envoyés sur la messagerie Leboncoin sont inclus dans votre abonnement sans surcoût. Seuls les messages vocaux déposés sur répondeur utilisent des crédits, à 0,19 € HT par vocal (packs de 100 vocaux pour 20 € HT ou 500 vocaux pour 80 € HT).",
+    a: "Oui, et c'est ce qui rend Auto-Prospect moins cher : vous ne payez que les messages que vous envoyez. Un message Leboncoin consomme 3 crédits, un message WhatsApp 4 crédits. En formule Libre, vous achetez les crédits de l'usage que vous choisissez, à partir de 4,50 € HT/mois ; les formules Pro et Premium incluent 12 600 crédits par mois.",
   },
   {
     q: "Puis-je choisir le canal utilisé pour chaque campagne ?",
@@ -47,7 +47,7 @@ const jsonLd = [
     name: "Contact multicanal des vendeurs de véhicules",
     provider: { "@type": "Organization", name: "Auto-Prospect" },
     description:
-      "Envoi automatique de messages personnalisés aux vendeurs particuliers de véhicules par messagerie Leboncoin, WhatsApp ou message vocal sur répondeur, avec garantie d'exclusivité des prospects.",
+      "Envoi automatique de messages personnalisés aux vendeurs particuliers de véhicules par messagerie Leboncoin ou WhatsApp, avec garantie d'exclusivité des prospects.",
     areaServed: "FR",
   },
   {
@@ -68,12 +68,11 @@ const jsonLd = [
       <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <span class="text-sm font-semibold uppercase tracking-widest text-accent">Fonctionnalité</span>
         <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-          Trois canaux pour joindre <span class="bg-gradient-to-r from-accent to-amber-400 bg-clip-text text-transparent">chaque vendeur</span>
+          Deux canaux pour joindre <span class="bg-gradient-to-r from-accent to-amber-400 bg-clip-text text-transparent">chaque vendeur</span>
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg text-text-secondary">
-          Messagerie Leboncoin, WhatsApp ou message vocal sur répondeur : Auto-Prospect contacte
-          automatiquement chaque vendeur sur le canal où il répond vraiment. À ce jour, aucun autre outil
-          de pige ne couvre les trois.
+          Messagerie Leboncoin ou WhatsApp : Auto-Prospect contacte
+          automatiquement chaque vendeur sur le canal où il répond vraiment.
         </p>
       </div>
     </section>
@@ -83,8 +82,7 @@ const jsonLd = [
         <h2 class="text-2xl font-bold sm:text-3xl">Pourquoi le multicanal change tout</h2>
         <p class="mt-4 leading-relaxed text-text-secondary">
           Chaque vendeur a ses habitudes. Certains ne répondent que dans leur messagerie Leboncoin, là où ils
-          gèrent déjà leur annonce. D'autres lisent WhatsApp avant tout le reste. D'autres encore ne réagissent
-          qu'à une voix humaine sur leur répondeur. Un outil qui n'écrit que par un seul canal laisse donc
+          gèrent déjà leur annonce. D'autres lisent WhatsApp avant tout le reste. Un outil qui n'écrit que par un seul canal laisse donc
           mécaniquement une partie des vendeurs sans réponse — et une partie des affaires à vos concurrents.
         </p>
         <p class="mt-4 leading-relaxed text-text-secondary">
@@ -98,28 +96,20 @@ const jsonLd = [
 
     <section class="py-12">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold sm:text-3xl">Les trois canaux en détail</h2>
-        <div class="mt-8 grid gap-6 sm:grid-cols-3">
+        <h2 class="text-2xl font-bold sm:text-3xl">Les deux canaux en détail</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
           <div class="rounded-2xl border border-border bg-card p-6">
             <h3 class="font-semibold">💬 Messagerie Leboncoin</h3>
             <p class="mt-2 text-sm leading-relaxed text-text-secondary">
               Votre message arrive directement dans la messagerie du vendeur, celle qu'il consulte déjà pour
-              son annonce. Inclus dans l'abonnement, sans surcoût.
+              son annonce. 3 crédits par message.
             </p>
           </div>
           <div class="rounded-2xl border border-border bg-card p-6">
             <h3 class="font-semibold">📱 WhatsApp</h3>
             <p class="mt-2 text-sm leading-relaxed text-text-secondary">
               Le canal le plus lu de France. Un message personnalisé envoyé automatiquement à chaque vendeur.
-              Inclus dans l'abonnement, sans surcoût.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-accent/30 bg-card p-6">
-            <h3 class="font-semibold">🎙️ Vocal sur répondeur</h3>
-            <p class="mt-2 text-sm leading-relaxed text-text-secondary">
-              Un message vocal déposé sur le répondeur, sans faire sonner le téléphone. Plus humain, plus
-              marquant. 0,19 € HT par vocal —
-              <a href="/fonctionnalites/contact-vocal-automatique/" class="text-accent hover:underline">voir le détail</a>.
+              4 crédits par message.
             </p>
           </div>
         </div>
@@ -133,11 +123,11 @@ const jsonLd = [
 
     <section class="py-12">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold sm:text-3xl">La couverture la plus complète du marché</h2>
+        <h2 class="text-2xl font-bold sm:text-3xl">Trois marketplaces, deux canaux, un seul outil</h2>
         <p class="mt-4 leading-relaxed text-text-secondary">
-          Les outils de pige classiques se limitent à un ou deux canaux : SMS et vocal pour les uns, WhatsApp
-          pour les autres. Auto-Prospect est, à ce jour, le seul à combiner
-          <strong class="text-text">messagerie Leboncoin, WhatsApp et vocal sur répondeur</strong> — en plus de
+          Beaucoup d'outils de pige s'arrêtent à la détection et vous laissent écrire à chaque vendeur.
+          Auto-Prospect envoie vos messages par
+          <strong class="text-text">messagerie Leboncoin et WhatsApp</strong> — en plus de
           surveiller les trois plus grandes marketplaces auto de France (Leboncoin, AutoScout24, La Centrale).
         </p>
         <p class="mt-4 leading-relaxed text-text-secondary">
