@@ -5,11 +5,11 @@ import { useState } from "react";
 const faqs = [
   {
     q: "Concrètement, Auto-Prospect c'est quoi ?",
-    a: "Auto-Prospect est un assistant de prospection automatisé. Il détecte les annonces de véhicules sur Leboncoin, AutoScout24 et La Centrale — les plus grandes marketplaces auto françaises — et contacte les vendeurs particuliers à votre place : directement sur la messagerie Leboncoin, par WhatsApp ou par message vocal personnalisé.",
+    a: "Auto-Prospect est un assistant de prospection automatisé. Il détecte les annonces de véhicules sur Leboncoin, AutoScout24 et La Centrale — les plus grandes marketplaces auto françaises — et contacte les vendeurs particuliers à votre place : directement sur la messagerie Leboncoin ou par WhatsApp.",
   },
   {
     q: "Par quels canaux les vendeurs sont-ils contactés ?",
-    a: "Trois canaux, au choix : la messagerie intégrée de Leboncoin, WhatsApp, ou un message vocal déposé directement sur le répondeur du vendeur. Vous choisissez le ou les canaux qui correspondent à votre façon de prospecter — Auto-Prospect couvre les trois.",
+    a: "Deux canaux, au choix : la messagerie intégrée de Leboncoin et WhatsApp. Vous choisissez le ou les canaux qui correspondent à votre façon de prospecter.",
   },
   {
     q: "Comment fonctionnent les messages envoyés aux vendeurs ?",
@@ -33,11 +33,11 @@ const faqs = [
   },
   {
     q: "Les messages sont-ils facturés à l'unité ?",
-    a: "Les messages WhatsApp et les messages envoyés sur la messagerie Leboncoin, automatiques ou manuels, sont inclus dans votre abonnement sans surcoût. Seuls les messages vocaux déposés sur répondeur utilisent des crédits, à 0,19 € HT par vocal.",
+    a: "Oui, et c'est ce qui fait d'Auto-Prospect l'offre la moins chère du marché : vous ne payez que les messages que vous envoyez. Un message Leboncoin consomme 3 crédits, un message WhatsApp 4 crédits. En formule Libre, vous achetez les crédits de l'usage que vous choisissez, à partir de 4,50 € HT/mois ; les formules Pro et Premium incluent 12 600 crédits par mois.",
   },
   {
     q: "Comment fonctionne l'essai gratuit ?",
-    a: "Inscrivez-vous et accédez à toutes les fonctionnalités pendant 5 jours, sans engagement. À la fin de la période, choisissez le plan qui vous convient.",
+    a: "Inscrivez-vous et accédez à toutes les fonctionnalités pendant 5 jours, sans engagement. À la fin de la période, choisissez la formule qui vous convient.",
   },
   {
     q: "Puis-je annuler mon abonnement à tout moment ?",

@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
-import { useEffect, useState } from "react";
-import { APP_LOGIN_URL, fetchJSON } from "../lib/api";
-import type { TPlan } from "../types/plan";
+import { formatEuros, LIBRE_MIN_PRICE_CENTS, TRIAL_DAYS } from "../data/pricing";
+import LibreEstimator from "./LibreEstimator";
+import PlanCards from "./PlanCards";
 
 // ===========================================================================
 // MULTI-PLAN DESIGN (commenté — à réactiver quand on aura plusieurs plans)
@@ -178,242 +177,59 @@ import type { TPlan } from "../types/plan";
 // }
 // ===========================================================================
 
-const FALLBACK_PLAN: TPlan = {
-  id: 1,
-  name: "Pro",
-  type: "subscription",
-  channel: null,
-  stripePriceId: "price_pro",
-  priceEur: 8900,
-  quotaPerMonth: null,
-  overageUnitPrice: null,
-  description: "Toutes les fonctionnalités pour prospecter efficacement",
-  isActive: true,
-  sortOrder: 1,
-};
-
-const FALLBACK_VOCAL_PACKS: TPlan[] = [
-  {
-    id: 10,
-    name: "Pack 100 vocaux",
-    type: "pack",
-    channel: "voicemail",
-    stripePriceId: "price_vocal_100",
-    priceEur: 2000,
-    quotaPerMonth: 100,
-    overageUnitPrice: null,
-    description: "100 crédits messagerie vocale",
-    isActive: true,
-    sortOrder: 1,
-  },
-  {
-    id: 11,
-    name: "Pack 500 vocaux",
-    type: "pack",
-    channel: "voicemail",
-    stripePriceId: "price_vocal_500",
-    priceEur: 8000,
-    quotaPerMonth: 500,
-    overageUnitPrice: null,
-    description: "500 crédits messagerie vocale",
-    isActive: true,
-    sortOrder: 2,
-  },
-];
-
-const includes = [
-  "Recherches automatiques illimitées",
-  "Détection automatique des annonces",
-  "Analyse prix vs marché — repérez les bonnes affaires",
-  "Contact multicanal : messagerie Leboncoin, WhatsApp, vocal",
-  "Appels entrants identifiés : le véhicule annoncé avant de décrocher",
-  "Pipeline de vente (CRM Kanban)",
-  "Templates de messages",
-  "Travail en équipe",
-  "Support prioritaire",
-];
-
-function formatPrice(cents: number) {
-  const euros = Math.floor(cents / 100);
-  const rest = cents % 100;
-  return rest === 0 ? `${euros}` : `${euros},${String(rest).padStart(2, "0")}`;
-}
-
+// Section Tarifs de la home : trois formules (Libre, Pro, Premium). Les prix
+// viennent de src/data/pricing.ts ; la formule Libre s'estime avec les curseurs
+// de LibreEstimator, comme sur la page Abonnement de l'app.
 export default function Pricing() {
-  const [monthlyPlan, setMonthlyPlan] = useState<TPlan>(FALLBACK_PLAN);
-  const [yearlyPlan, setYearlyPlan] = useState<TPlan | null>(null);
-  // Annuel sélectionné par défaut (prix le plus avantageux), mensuel via le toggle
-  const [billing, setBilling] = useState<"monthly" | "yearly">("yearly");
-  const [vocalPacks, setVocalPacks] = useState<TPlan[]>(FALLBACK_VOCAL_PACKS);
-  const [loading, setLoading] = useState(true);
-
-  const plan = billing === "yearly" && yearlyPlan ? yearlyPlan : monthlyPlan;
-
-  useEffect(() => {
-    let cancelled = false;
-
-    Promise.all([
-      fetchJSON<{ plans: TPlan[] }>("/api/plans/main"),
-      fetchJSON<{ plans: TPlan[] }>("/api/plans/channel").catch(() => ({ plans: [] })),
-    ])
-      .then(([mainData, channelData]) => {
-        if (cancelled) return;
-        if (mainData.plans?.length > 0) {
-          setMonthlyPlan(mainData.plans[0]);
-        }
-        if (mainData.plans?.length > 1) {
-          setYearlyPlan(mainData.plans[1]);
-        } else {
-          // Pas de plan annuel disponible : on bascule sur le mensuel
-          setBilling("monthly");
-        }
-        const vocal = channelData.plans?.filter((p) => p.channel === "voicemail") ?? [];
-        if (vocal.length > 0) {
-          setVocalPacks(vocal);
-        }
-      })
-      .catch(() => {})
-      .finally(() => { if (!cancelled) setLoading(false); });
-
-    return () => { cancelled = true; };
-  }, []);
-
   return (
     <section id="pricing" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="text-sm font-semibold uppercase tracking-widest text-accent">
             Tarifs
           </span>
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-            Tout inclus. Sans surprise.
+            L'offre la moins chère du marché
           </h2>
-          <p className="mt-4 text-[#9CA3AF]">
-            Un seul plan, toutes les fonctionnalités. Essayez gratuitement pendant 5 jours.
+          <p className="mx-auto mt-4 max-w-2xl text-[#9CA3AF]">
+            À partir de{" "}
+            <span className="font-semibold text-[#F9FAFB]">
+              {formatEuros(LIBRE_MIN_PRICE_CENTS)} € HT/mois
+            </span>
+            . Vous ne payez que ce que vous utilisez, sans abonnement minimum à amortir. Essayez
+            gratuitement pendant {TRIAL_DAYS} jours.
           </p>
-
-          {/* Toggle annuel / mensuel (annuel sélectionné par défaut) */}
-          {yearlyPlan && (
-            <div className="mt-8 inline-flex items-center rounded-full border border-[#27272A] bg-[#141416] p-1">
-              <button
-                onClick={() => setBilling("yearly")}
-                className={`relative rounded-full px-5 py-2 text-sm font-medium transition-all cursor-pointer ${
-                  billing === "yearly"
-                    ? "bg-accent text-[#0A0A0B]"
-                    : "text-[#9CA3AF] hover:text-[#F9FAFB]"
-                }`}
-              >
-                Annuel
-                {monthlyPlan.priceEur > 0 && (
-                  <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold ${
-                    billing === "yearly"
-                      ? "bg-[#0A0A0B]/30 text-[#0A0A0B]"
-                      : "bg-accent/20 text-accent"
-                  }`}>
-                    -{Math.round(100 - (yearlyPlan.priceEur / (monthlyPlan.priceEur * 12)) * 100)}%
-                  </span>
-                )}
-              </button>
-              <button
-                onClick={() => setBilling("monthly")}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-all cursor-pointer ${
-                  billing === "monthly"
-                    ? "bg-accent text-[#0A0A0B]"
-                    : "text-[#9CA3AF] hover:text-[#F9FAFB]"
-                }`}
-              >
-                Mensuel
-              </button>
-            </div>
-          )}
         </div>
 
-        {loading ? (
-          <div className="mt-14 flex justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-          </div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative mt-14 overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-b from-accent/5 to-transparent p-10 sm:p-12"
-          >
-            {/* Glow */}
-            <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-accent/10 blur-[80px]" />
+        {/* Formule Libre : estimation du coût selon l'usage */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mt-14"
+        >
+          <LibreEstimator cta="pricing-libre" />
+        </motion.div>
 
-            <div className="relative flex flex-col items-center gap-10 sm:flex-row sm:items-start sm:justify-between">
-              {/* Left — price */}
-              <div className="text-center sm:text-left">
-                <span className="inline-block rounded-full bg-accent px-4 py-1 text-xs font-bold text-[#0A0A0B]">
-                  5 jours gratuits
-                </span>
-                <div className="mt-6">
-                  <span className="text-5xl font-extrabold sm:text-6xl">
-                    {billing === "yearly"
-                      ? formatPrice(Math.round(plan.priceEur / 12))
-                      : formatPrice(plan.priceEur)}€
-                  </span>
-                  <span className="text-lg text-[#9CA3AF]"> HT /mois</span>
-                  {billing === "yearly" && (
-                    <p className="mt-1 text-sm text-[#9CA3AF]">
-                      Facturé {formatPrice(plan.priceEur)}€ HT/an
-                    </p>
-                  )}
-                </div>
-                {plan.description && (
-                  <p className="mt-2 text-sm text-[#9CA3AF]">{plan.description}</p>
-                )}
-                <p className="mt-1 text-sm text-[#9CA3AF]">
-                  {billing === "yearly"
-                    ? ""
-                    : "Sans engagement · Annulable à tout moment"}
-                </p>
-                <a
-                  href={APP_LOGIN_URL}
-                  data-cta="pricing"
-                  className="mt-8 inline-block rounded-xl bg-accent px-8 py-3.5 text-base font-semibold text-[#0A0A0B] shadow-lg shadow-accent/25 transition-all hover:bg-[#D97706] hover:shadow-accent/40"
-                >
-                  Commencer l'essai gratuit
-                </a>
-              </div>
+        {/* Formules Pro et Premium */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="mt-6"
+        >
+          <PlanCards cta="pricing" />
+        </motion.div>
 
-              {/* Right — features list */}
-              <ul className="space-y-4">
-                {includes.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm">
-                    <Check size={18} className="shrink-0 text-accent" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Crédits vocaux */}
-        {!loading && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="mx-auto mt-12 max-w-3xl rounded-2xl border border-[#27272A] bg-[#141416] p-8 text-center"
-          >
-            <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-              Contact vocal
-            </span>
-            <h3 className="mt-4 text-xl font-bold">
-              Contactez autant de vendeurs que vous le souhaitez
-            </h3>
-            <p className="mx-auto mt-3 max-w-lg text-sm text-[#9CA3AF] leading-relaxed">
-              Chaque message vocal envoyé ne coûte que{" "}
-              <span className="font-semibold text-[#F9FAFB]">0,19€ HT</span>.
-              Choisissez un volume de crédits adapté à votre capacité de traitement et scalez à mesure que votre activité grandit.
-            </p>
-          </motion.div>
-        )}
+        <p className="mt-8 text-center text-sm text-[#9CA3AF]">
+          Le détail des crédits, des paliers par agence et des exemples de coût est sur la page{" "}
+          <a href="/tarifs/" className="text-accent hover:underline">
+            Tarifs
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
