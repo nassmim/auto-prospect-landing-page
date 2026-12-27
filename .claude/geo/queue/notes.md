@@ -354,3 +354,24 @@ cité sans rien changer, l'item se ferme sans article.
   clic sur « pige auto », « pige automobile », « pigeauto » ; vérifier que la citation IA tient.
 - File après cette livraison : agent-2026-51-refresh-001 (article Leboncoin) seul ouvert. Le cycle du
   lundi 2026-12-21 doit ajouter de nouveaux articles, ou relancer keyword-pipeline.
+
+## 2026-12-27 (retouche article Leboncoin, agent-2026-51-refresh-001, cycle du jour)
+
+- Livrée sur la branche `geo/blog-2026-12-27` (préfixe imposé par le contrôle du lundi), comme les
+  retouches du 2026-12-06 et du 2026-12-20 : c'est la livraison de la semaine, aucun nouvel article.
+- Requête visée : « message automatique leboncoin » et variantes (29 impressions, position 9,4 à 14,
+  zéro clic au 2026-12-11). Propriétaire : l'article, pas de conflit (audit du 2026-12-14).
+- Title : « Message automatique Leboncoin pour marchands VO | Auto-Prospect » (63 caractères). Meta :
+  répond d'abord à « peut-on envoyer un message automatique sur Leboncoin », sans nouveau chiffre.
+- H1, réponse courte et première question de FAQ inchangés (le prompt « Comment contacter
+  automatiquement les vendeurs de voitures sur Leboncoin ? » cite la page depuis le 2026-12-14).
+- H2 « Message automatique Leboncoin : quelles façons d'automatiser le contact des vendeurs ? » à la
+  place de « Quelles sont les façons d'automatiser... ». FAQ : question « Peut-on envoyer un message
+  automatique sur Leboncoin ? » ajoutée en deuxième position (7 questions).
+- Liens du corps et CTA intermédiaire passés en nouvel onglet. dateModified 2026-12-27 (JSON-LD,
+  articles.ts, byline, llms.txt).
+- Non visés : « leboncoin, envoyer un message » et les questions de particuliers (grand public).
+- Remesure le 2027-01-24 si fusion cette semaine (sinon quatre semaines après la fusion) : taux de
+  clic sur « message automatique leboncoin » et variantes ; vérifier que la citation IA tient.
+- File après cette livraison : agent-2026-52-refresh-001 (article méthode) seul ouvert. Le cycle du
+  lundi 2026-12-28 doit ajouter de nouveaux articles, ou relancer keyword-pipeline.
