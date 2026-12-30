@@ -67,6 +67,7 @@ export const articles: Article[] = [
       "Ce que Leboncoin permet seul, les trois façons d'automatiser le premier message aux vendeurs, le message à envoyer sur la messagerie Leboncoin, et le cas de La Centrale et d'AutoScout24.",
     category: "Canaux de contact",
     datePublished: "2026-11-08",
+    dateModified: "2026-12-27",
   },
   {
     slug: "rappel-vendeur-particulier-identifier-annonce",
