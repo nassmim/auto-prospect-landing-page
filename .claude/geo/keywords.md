@@ -398,3 +398,84 @@
   méthode, soit deux semaines à la cadence d'une livraison par semaine. Aucune requête dans
   la cible ne justifie un nouvel article cette semaine : relancer keyword-pipeline avant le
   cycle du 2027-01-04 pour que la file reprenne des articles neufs.
+
+## 2026-12-28 : cycle du lundi (Search Console 2026-11-28 → 2026-12-25)
+
+- Articles du blog : les 12 articles mesurés ont des impressions et sont indexés. Article
+  Leboncoin 1 590 impressions (449 la période d'avant), position 6,8, 8 clics ; méthode 915
+  (12), position 7,5, 4 clics ; CRM 344 (515), position 12,7, 2 clics ; dépôt-vente 248
+  (183), position 6,1, 9 clics ; rappel des vendeurs 197 (154), position 7,7, 1 clic ; devenir
+  marchand 184, position 7,2, 3 clics ; sourcing auto 179, position 7,4, 3 clics ; loi 118
+  (145), position 6,2, zéro clic ; statistiques 111 (86), position 5,4, 2 clics ; AlertDeals
+  85 (première mesure après fusion), position 6,7 ; WhatsApp 29, position 7,3 ; pige manuelle
+  ou automatisée 8, position 7,5.
+- Requêtes qui montent sans article dédié : « recherche auto activée » et ses variantes (199
+  au total), « prospection automatique » (66, position 17,5, page d'accueil, contre 121),
+  « autozopyxpro.fr » (56), « site .com automobile contact » (52, contre 6), « pigeauto »
+  (51). Arbitrage inchangé : écartée (libellé d'une alerte de particulier, zéro clic),
+  écartée (générique), écartée (navigation vers un autre site), écartée (générique, aucune
+  intention métier lisible, zéro clic), rattachée au hub pige. Écartées aussi : « prospection
+  flotte auto » (99, contre 13 : flottes d'entreprise), les requêtes « 123automag.fr … »
+  (environ 340 impressions sur plusieurs pages, navigation vers un autre site), « vente
+  voiture marchand » (47, intention vendeur), « auto procurement consulting » (22),
+  « marchand voiture professionnel » (20, position 72), « client mystere automobile »,
+  « call center automobile », « call auto », « appel auto », « centre d'appel automobile »,
+  « remarketing automobile », « carcontact », et les questions longues de particuliers sur
+  la comparaison des prix (article méthode et `/fonctionnalites/analyse-prix-marche/`).
+- Requêtes dans la cible qui montent sur une page existante : « sourcing automobile » (54,
+  contre 3) et « sourcing auto » (39, contre 2, 2 clics) sur l'article sourcing ; « comment
+  contacter un vendeur sur le bon coin » (32, contre 2) et « message automatique
+  leboncoin » (17) sur l'article Leboncoin, déjà visées par la retouche en PR #73.
+  « leboncoin, envoyer un message » passe à 396 impressions, zéro clic : toujours hors cible.
+- Prompts IA (Perplexity, 6 posés) : 6 sur 6 citent Auto-Prospect, deuxième semaine de suite.
+  Aucun prompt à zéro citation, donc aucun item tiré des réponses IA. Prospelia reste cité sur
+  le prompt WhatsApp ou vocal, AlertDeals sur les véhicules sous-cotés. ChatGPT n'est pas
+  mesuré.
+- Propriétaires désignés (audit de cannibalisation du 2026-12-28) : « prospection
+  automobile » → page d'accueil (63, position 2,4, 3 clics) ; conflit actif avec l'article
+  méthode (24, position 15,3, 1 clic), à résoudre par l'item agent-2026-52-refresh-001 ;
+  « pige auto », « pige automobile », « pigeauto » → `/solutions/pige-automobile` (421 des
+  437 impressions de « pige auto », position 3,5 ; la page d'accueil y prend 1 clic en
+  position 25,6, pas de conflit à ce volume) ; « crm automobile » →
+  `/blog/crm-automobile-marchand-vo` (56, position 13,8, contre 6 en position 53,5 pour
+  `/fonctionnalites/crm-pipeline-vente/`) ; « sourcing auto », « sourcing automobile » →
+  `/blog/sourcing-auto-vehicules-occasion-particuliers/` ; « sourcing vo » →
+  `/solutions/marchand-vehicules-occasion/` (44, position 9) ; « message automatique
+  leboncoin », « comment contacter un vendeur sur le bon coin » →
+  `/blog/contacter-vendeurs-leboncoin-automatiquement/` ; « marchand automobile » →
+  `/blog/devenir-marchand-automobile/` (18, position 5,5). Aucun autre conflit.
+- Recherche de volumes (Serpstat g_fr, 2026-12-28, 20 mots-clés interrogés, 7 trouvés,
+  0,0035 $), sur les obligations et le métier du marchand VO : « livre de police
+  automobile » 880 par mois, difficulté 3 ; « w garage » 1 600, difficulté 3 ; « achat
+  revente voiture » 590, difficulté 21 (territoire AlertDeals) ; « certificat de cession
+  professionnel » 50 ; « habilitation siv professionnel » 50 ; « acheter voiture pour
+  revendre » 20. Aucune ligne pour « logiciel mandataire auto », « outil mandataire
+  automobile », « déclaration d'achat véhicule », « négocier prix voiture occasion »,
+  « logiciel marchand vo ».
+- Statut à faire : article « livre de police automobile » (item agent-2026-53-001, lot
+  `agent-2026-53`), après la retouche de l'article méthode. Cible marchand VO, aucune page
+  du site ne s'y positionne ; `/blog/devenir-marchand-automobile/` ne le cite qu'en une
+  phrase.
+- Statut à faire, sans item : article « W garage » (1 600 par mois, difficulté 3), même
+  famille d'obligations du marchand, lien plus faible avec la prospection : à mettre en file
+  au prochain lundi si aucun signal plus proche du produit n'apparaît.
+- Statut à faire, sans item : l'article `/blog/whatsapp-message-vocal-vendeurs-particuliers-voiture/`
+  (29 impressions, position 7,3) garde « message vocal » dans son titre et son slug alors que
+  le canal vocal est retiré du produit depuis le 2026-12-22. Les mentions restantes du vocal
+  sur le blog sont génériques (le canal en tant que méthode), mais l'angle de cet article est
+  à revoir avec Nassim avant toute retouche (garder le vocal comme méthode générale, ou
+  recentrer sur WhatsApp sans changer l'URL).
+- Statut écarté : la retouche de fond de `/fonctionnalites/contact-vocal-automatique/` notée
+  le 2026-12-21 n'a plus d'objet, la page est supprimée et redirigée en 301 vers
+  `/fonctionnalites/contact-multicanal` depuis le 2026-12-22.
+- Statut à faire, sans date : retouche de l'article de statistiques (111 impressions,
+  position 5,4, 2 clics) avec la mise à jour trimestrielle de ses chiffres, toujours
+  suspendue tant que l'accès en lecture aux données internes n'est pas disponible pendant le
+  run.
+- Remesures à venir : retouche du hub pige (fusionnée le 2026-12-20) le 2027-01-18, avec la
+  retouche CRM (fusionnée le 2026-12-19). « crm automobile » recule encore (62 impressions
+  contre 216, position 13,8, zéro clic), à lire à cette date et pas avant.
+- File : la retouche de l'article Leboncoin est livrée en PR #73 (ouverte, non fusionnée,
+  elle coche l'item agent-2026-51-refresh-001). Une fois cette PR fusionnée, deux items
+  ouverts : la retouche de l'article méthode puis l'article « livre de police automobile »,
+  soit deux semaines à la cadence d'une livraison par semaine.
